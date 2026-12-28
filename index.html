@@ -1003,54 +1003,48 @@ document.querySelectorAll(".nav-links a").forEach(function(link) {
    CONTACT FORM SUBMISSION
 ========================= */
 
-const contactForm =
-    document.getElementById("contactForm");
-
-const sendButton =
-    document.getElementById("sendButton");
-
-const formStatus =
-    document.getElementById("formStatus");
-
+const contactForm = document.getElementById("contactForm");
+const sendButton = document.getElementById("sendButton");
+const formStatus = document.getElementById("formStatus");
 
 contactForm.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
     sendButton.disabled = true;
-
     sendButton.textContent = "Sending...";
 
     formStatus.textContent = "";
-
     formStatus.className = "form-status";
 
     try {
 
         const response = await fetch(contactForm.action, {
-
             method: "POST",
-
             body: new FormData(contactForm),
-
             headers: {
                 "Accept": "application/json"
             }
-
         });
 
+        if (!response.ok) {
+            throw new Error("Message failed to send");
+        }
 
-       if (response.ok) {
-    formStatus.textContent = "Message sent successfully!";
-    formStatus.className = "form-status success";
-    contactForm.reset();
-}
-  
+        formStatus.textContent = "Message sent successfully!";
+        formStatus.className = "form-status success";
+
+        contactForm.reset();
+
+    } catch (error) {
+
+        formStatus.textContent = "Message could not be sent. Please try again.";
+        formStatus.className = "form-status error";
+
     } finally {
 
         sendButton.disabled = false;
-
-        sendButton.textContent = "Send Message ↗";
+        sendButton.textContent = "Send Message ↗️";
 
     }
 
