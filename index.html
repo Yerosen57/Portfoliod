@@ -7,26 +7,35 @@
 
 <title>Deborah Amedin | Future Psychiatrist</title>
 
+<!-- GOOGLE FONTS -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
+<!-- BOOTSTRAP 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- BOOTSTRAP ICONS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
 <style>
 
+/* =========================
+   GENERAL
+========================= */
+
 :root {
-    --bg: #f7f7fc;
-    --white: #ffffff;
-    --surface: #ffffff;
-    --lavender: #eeeaff;
-    --lavender2: #e3ddff;
-    --purple: #8172d8;
-    --purple-dark: #6959c4;
-    --blue: #8eb9e9;
-    --blue-light: #e8f2ff;
-    --text: #303750;
-    --gray: #858ba0;
-    --border: #e9e8f2;
-    --shadow: 0 15px 45px rgba(91, 82, 150, 0.09);
+    --bg: #e9e7e8;
+    --surface: #f2eff0;
+    --surface-dark: #dcd7da;
+    --accent: #815d76;
+    --accent-light: #ad8fa6;
+    --accent-soft: #c5aebb;
+    --text: #302d32;
+    --gray: #777179;
+    --white: #faf8f9;
+    --border: rgba(78, 59, 73, .13);
+    --shadow: 0 15px 45px rgba(53, 39, 51, .09);
 }
 
 * {
@@ -49,24 +58,18 @@ a {
     color: inherit;
 }
 
-button, input, textarea {
-    font-family: inherit;
-}
-
 .container {
-    width: 88%;
     max-width: 1150px;
-    margin: auto;
 }
 
 .section {
-    padding: 100px 0;
+    padding: 110px 0;
 }
 
 .section-label {
-    display: inline-block;
-    color: var(--purple);
-    font-size: 12px;
+    display: block;
+    color: var(--accent);
+    font-size: 11px;
     font-weight: 800;
     letter-spacing: 3px;
     margin-bottom: 18px;
@@ -74,197 +77,217 @@ button, input, textarea {
 
 h2 {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(32px, 5vw, 47px);
-    line-height: 1.25;
-    margin-bottom: 20px;
-    color: var(--text);
+    font-size: clamp(34px, 5vw, 49px);
+    line-height: 1.2;
+    margin-bottom: 22px;
 }
 
 h2 span {
-    color: var(--purple);
+    color: var(--accent);
 }
 
 p {
     color: var(--gray);
 }
 
-/* BACKGROUND DECORATIONS */
+/* =========================
+   BACKGROUND EFFECTS
+========================= */
 
 .background-glow {
     position: fixed;
     width: 400px;
     height: 400px;
-    background: rgba(173, 158, 255, 0.22);
-    filter: blur(100px);
     border-radius: 50%;
+    background: rgba(145, 105, 135, .13);
+    filter: blur(100px);
+    transform: translate(-50%, -50%);
     pointer-events: none;
     z-index: -1;
-    transform: translate(-50%, -50%);
+    transition: opacity .3s;
 }
 
 body::before {
     content: "";
     position: fixed;
-    width: 350px;
-    height: 350px;
-    top: 15%;
-    right: -180px;
-    background: rgba(164, 204, 255, 0.2);
-    filter: blur(80px);
-    border-radius: 50%;
+    inset: 0;
     pointer-events: none;
     z-index: -2;
+    background:
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(170, 145, 162, .16),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 5% 75%,
+            rgba(190, 177, 181, .17),
+            transparent 35%
+        );
 }
 
-/* NAVIGATION */
+/* =========================
+   NAVIGATION
+========================= */
 
 header {
     position: fixed;
     top: 0;
     width: 100%;
     z-index: 1000;
-    background: rgba(247,247,252,0.88);
+    background: rgba(233, 231, 232, .88);
     backdrop-filter: blur(18px);
-    border-bottom: 1px solid rgba(220,218,239,0.7);
+    border-bottom: 1px solid var(--border);
 }
 
-nav {
-    height: 78px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.navbar {
+    min-height: 78px;
 }
 
 .logo {
     font-size: 25px;
     font-weight: 800;
-    letter-spacing: -1px;
     color: var(--text);
+    letter-spacing: -1px;
 }
 
 .logo span {
-    color: var(--purple);
+    color: var(--accent);
 }
 
-.nav-links {
-    display: flex;
-    gap: 32px;
-    list-style: none;
+.navbar-nav {
+    gap: 27px;
 }
 
-.nav-links a {
-    color: #777d91;
+.nav-link {
+    color: var(--gray) !important;
     font-size: 13px;
     font-weight: 600;
-    transition: 0.3s;
+    transition: .3s;
+    position: relative;
 }
 
-.nav-links a:hover {
-    color: var(--purple);
+.nav-link::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 5px;
+    left: 8px;
+    background: var(--accent);
+    transition: .3s;
 }
 
-.menu-button {
-    display: none;
-    background: none;
-    color: var(--text);
+.nav-link:hover {
+    color: var(--accent) !important;
+}
+
+.nav-link:hover::after {
+    width: calc(100% - 16px);
+}
+
+.navbar-toggler {
     border: none;
-    font-size: 26px;
-    cursor: pointer;
+    box-shadow: none !important;
 }
 
-/* HERO */
+/* =========================
+   HERO
+========================= */
 
 .hero {
     min-height: 100vh;
     display: flex;
     align-items: center;
     padding-top: 110px;
-    padding-bottom: 65px;
+    padding-bottom: 60px;
 }
 
 .hero-content {
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: 1.15fr .85fr;
     align-items: center;
     gap: 70px;
     width: 100%;
 }
 
 .hero-small {
-    color: var(--purple);
-    font-size: 13px;
+    color: var(--accent);
+    font-size: 12px;
     font-weight: 800;
-    letter-spacing: 3px;
-    margin-bottom: 18px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
 }
 
 .hero h1 {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(45px, 7vw, 78px);
-    line-height: 1.12;
-    margin-bottom: 18px;
-    color: var(--text);
+    font-size: clamp(48px, 7vw, 80px);
+    line-height: 1.08;
     letter-spacing: -2px;
+    margin-bottom: 20px;
 }
 
 .hero h1 span {
-    color: var(--purple);
+    color: var(--accent);
     display: block;
 }
 
 .hero h3 {
-    color: #7187ad;
-    font-size: 19px;
+    font-size: 18px;
+    color: var(--accent);
     font-weight: 600;
     margin-bottom: 20px;
 }
 
 .hero-description {
     max-width: 530px;
-    margin-bottom: 32px;
     font-size: 15px;
+    margin-bottom: 32px;
 }
 
 .hero-buttons {
     display: flex;
-    gap: 14px;
     flex-wrap: wrap;
+    gap: 14px;
 }
 
-.button {
-    padding: 13px 24px;
-    border-radius: 30px;
-    font-weight: 700;
-    font-size: 13px;
-    transition: 0.3s;
+.custom-btn {
     display: inline-block;
+    padding: 13px 25px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .35s;
 }
 
-.primary-button {
-    background: var(--purple);
+.primary-btn {
+    background: var(--accent);
     color: white;
-    box-shadow: 0 8px 20px rgba(129,114,216,0.23);
+    box-shadow: 0 8px 20px rgba(129, 93, 118, .2);
 }
 
-.primary-button:hover {
-    background: var(--purple-dark);
-    transform: translateY(-3px);
-    box-shadow: 0 12px 25px rgba(129,114,216,0.3);
+.primary-btn:hover {
+    background: #67465d;
+    color: white;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(129, 93, 118, .3);
 }
 
-.secondary-button {
-    border: 1px solid #dcd9ed;
-    color: var(--text);
-    background: white;
+.secondary-btn {
+    border: 1px solid rgba(129, 93, 118, .4);
+    color: var(--accent);
+    background: transparent;
 }
 
-.secondary-button:hover {
-    border-color: var(--purple);
-    color: var(--purple);
-    transform: translateY(-3px);
+.secondary-btn:hover {
+    background: var(--accent);
+    color: white;
+    transform: translateY(-4px);
 }
 
-/* HERO IMAGE */
+/* =========================
+   PROFILE IMAGE
+========================= */
 
 .profile-wrapper {
     display: flex;
@@ -273,60 +296,78 @@ nav {
 }
 
 .profile-frame {
-    width: 330px;
-    height: 400px;
-    padding: 11px;
-    background: white;
-    border: 1px solid #e9e4ff;
-    border-radius: 160px 160px 30px 30px;
-    box-shadow: 0 20px 55px rgba(110,98,180,0.14);
-    transform: rotate(2deg);
+    width: 325px;
+    height: 410px;
+    padding: 10px;
+    background: #f5f1f3;
+    border: 1px solid rgba(129, 93, 118, .3);
+    border-radius: 180px 180px 12px 12px;
+    box-shadow: var(--shadow);
+    transform: rotate(3deg);
     position: relative;
     z-index: 2;
+    transition: .5s;
+}
+
+.profile-frame:hover {
+    transform: rotate(0deg) translateY(-8px);
 }
 
 .profile-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
-    border-radius: 150px 150px 22px 22px;
-    transform: rotate(-2deg);
+    border-radius: 170px 170px 8px 8px;
+    transform: rotate(-3deg);
+    transition: .5s;
+}
+
+.profile-frame:hover img {
+    transform: rotate(0deg);
 }
 
 .profile-decoration {
     position: absolute;
-    width: 345px;
-    height: 400px;
-    border: 2px solid var(--lavender2);
-    border-radius: 160px 160px 30px 30px;
+    width: 325px;
+    height: 410px;
+    border: 2px solid var(--accent-light);
+    border-radius: 180px 180px 12px 12px;
     transform: rotate(-5deg);
     top: 8px;
-    z-index: 1;
 }
 
 .floating-note {
     position: absolute;
     bottom: 35px;
-    left: -20px;
+    left: -15px;
     z-index: 3;
-    background: white;
-    padding: 14px 19px;
-    border-radius: 14px;
+    background: #f8f5f6;
+    padding: 15px 20px;
+    border-radius: 7px;
     box-shadow: var(--shadow);
+    border-left: 3px solid var(--accent);
     font-size: 12px;
     font-weight: 700;
-    color: var(--purple);
+    color: var(--accent);
+    animation: floating 4s ease-in-out infinite;
 }
 
 .floating-note span {
-    color: var(--gray);
     display: block;
     font-size: 10px;
-    font-weight: 500;
+    color: var(--gray);
+    font-weight: 400;
 }
 
-/* ABOUT */
+/* =========================
+   ABOUT
+========================= */
+
+.about-section {
+    background: rgba(215, 208, 211, .45);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
 
 .about-grid {
     display: grid;
@@ -335,37 +376,51 @@ nav {
     align-items: center;
 }
 
+.about-text p {
+    font-size: 15px;
+    margin-bottom: 17px;
+}
+
 .about-card {
-    background: linear-gradient(135deg, #eeebff, #edf5ff);
     padding: 40px;
-    border: 1px solid #e8e5fa;
-    border-radius: 22px;
+    background: rgba(245, 241, 243, .8);
+    border: 1px solid rgba(129, 93, 118, .2);
     box-shadow: var(--shadow);
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    transition: .35s;
+}
+
+.about-card::before {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 100%;
+    background: var(--accent);
+    top: 0;
+    left: 0;
+}
+
+.about-card:hover {
+    transform: translateY(-6px);
 }
 
 .about-card h3 {
-    margin-bottom: 18px;
-    font-size: 23px;
-    color: var(--purple-dark);
     font-family: 'Playfair Display', serif;
+    color: var(--accent);
+    font-size: 25px;
+    margin-bottom: 20px;
 }
 
 .about-card p {
-    margin-bottom: 15px;
-    color: #777d94;
     font-size: 14px;
+    margin-bottom: 15px;
 }
 
-.about-text p {
-    margin-bottom: 16px;
-    font-size: 15px;
-}
-
-/* INTERESTS */
-
-.interests-section {
-    background: linear-gradient(180deg, #f0effb, #f7f7fc);
-}
+/* =========================
+   INTERESTS
+========================= */
 
 .skills-grid {
     display: grid;
@@ -375,53 +430,82 @@ nav {
 }
 
 .skill-card {
-    background: white;
+    background: rgba(245, 243, 244, .8);
     padding: 30px 23px;
     border: 1px solid var(--border);
-    border-radius: 18px;
-    transition: 0.35s;
-    box-shadow: 0 8px 25px rgba(91,82,150,0.04);
+    border-radius: 9px;
+    transition: .4s;
+    position: relative;
+    overflow: hidden;
+}
+
+.skill-card::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    background: var(--accent);
+    transition: .4s;
 }
 
 .skill-card:hover {
-    transform: translateY(-8px);
-    border-color: #c9c1f3;
+    transform: translateY(-9px);
     box-shadow: var(--shadow);
+    border-color: rgba(129, 93, 118, .4);
+}
+
+.skill-card:hover::after {
+    width: 100%;
 }
 
 .skill-icon {
-    width: 52px;
-    height: 52px;
+    width: 53px;
+    height: 53px;
     display: flex;
-    align-items: center;
     justify-content: center;
-    background: var(--lavender);
-    border-radius: 15px;
+    align-items: center;
+    background: #ded5dc;
+    border-radius: 8px;
+    color: var(--accent);
     font-size: 25px;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
 }
 
 .skill-card h3 {
-    margin-bottom: 10px;
-    color: var(--text);
     font-size: 16px;
+    margin-bottom: 10px;
 }
 
 .skill-card p {
     font-size: 13px;
 }
 
-/* JOURNEY */
+/* =========================
+   JOURNEY
+========================= */
+
+.journey-section {
+    background: rgba(215, 208, 211, .45);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
 
 .journey-card {
     display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    background: white;
+    grid-template-columns: .9fr 1.1fr;
+    background: #f3eff1;
     border: 1px solid var(--border);
-    border-radius: 22px;
+    border-radius: 10px;
     overflow: hidden;
     margin-top: 40px;
     box-shadow: var(--shadow);
+    transition: .4s;
+}
+
+.journey-card:hover {
+    transform: translateY(-5px);
 }
 
 .project-image {
@@ -433,11 +517,11 @@ nav {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: 0.5s;
+    transition: .6s;
 }
 
 .journey-card:hover .project-image img {
-    transform: scale(1.04);
+    transform: scale(1.06);
 }
 
 .project-info {
@@ -450,8 +534,7 @@ nav {
 .project-info h3 {
     font-family: 'Playfair Display', serif;
     font-size: 27px;
-    margin-bottom: 15px;
-    color: var(--text);
+    margin-bottom: 17px;
 }
 
 .project-info p {
@@ -467,59 +550,64 @@ nav {
 }
 
 .project-tags span {
-    background: var(--lavender);
-    color: var(--purple-dark);
+    background: #ded5dc;
+    color: var(--accent);
     padding: 7px 13px;
-    border-radius: 20px;
+    border-radius: 3px;
     font-size: 11px;
     font-weight: 700;
 }
 
-/* VALUES */
-
-.values-section {
-    background: #eeedfa;
-}
+/* =========================
+   VALUES
+========================= */
 
 .values-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 22px;
-    margin-top: 38px;
+    margin-top: 40px;
 }
 
 .value-card {
-    padding: 30px;
-    background: white;
-    border-radius: 18px;
-    border: 1px solid #e9e6f5;
-    transition: 0.3s;
+    padding: 32px;
+    background: rgba(245, 243, 244, .8);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: .35s;
 }
 
 .value-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-7px);
     box-shadow: var(--shadow);
 }
 
 .value-number {
-    color: #c3b9f0;
-    font-size: 30px;
+    font-size: 35px;
     font-weight: 800;
+    color: #bbaab5;
     margin-bottom: 12px;
 }
 
 .value-card h3 {
-    color: var(--purple-dark);
-    margin-bottom: 10px;
+    color: var(--accent);
     font-family: 'Playfair Display', serif;
-    font-size: 21px;
+    font-size: 22px;
+    margin-bottom: 12px;
 }
 
 .value-card p {
     font-size: 13px;
 }
 
-/* CONTACT */
+/* =========================
+   CONTACT
+========================= */
+
+.contact-section {
+    background: rgba(215, 208, 211, .45);
+    border-top: 1px solid var(--border);
+}
 
 .contact {
     text-align: center;
@@ -527,7 +615,7 @@ nav {
 
 .contact > p {
     max-width: 550px;
-    margin: 0 auto;
+    margin: auto;
     font-size: 14px;
 }
 
@@ -535,10 +623,10 @@ nav {
     max-width: 620px;
     margin: 40px auto 0;
     text-align: left;
-    background: white;
+    background: #f3eff1;
     padding: 35px;
     border: 1px solid var(--border);
-    border-radius: 20px;
+    border-radius: 10px;
     box-shadow: var(--shadow);
 }
 
@@ -548,7 +636,6 @@ nav {
 
 .form-group label {
     display: block;
-    color: var(--text);
     font-size: 13px;
     font-weight: 700;
     margin-bottom: 9px;
@@ -558,20 +645,21 @@ nav {
 .form-group textarea {
     width: 100%;
     padding: 15px;
-    background: #f8f8fd;
-    border: 1px solid #e8e7f1;
-    border-radius: 10px;
+    background: #e8e3e6;
+    border: 1px solid #d9d0d6;
+    border-radius: 5px;
     color: var(--text);
+    font-family: inherit;
     font-size: 14px;
     outline: none;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
-    border-color: var(--purple);
-    background: white;
-    box-shadow: 0 0 0 4px rgba(129,114,216,0.1);
+    background: #f8f5f6;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(129, 93, 118, .1);
 }
 
 .form-group textarea {
@@ -580,28 +668,28 @@ nav {
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-    color: #afb2c0;
+    color: #989097;
 }
 
 .contact-button {
-    background: var(--purple);
+    background: var(--accent);
     color: white;
     padding: 14px 27px;
     border: none;
-    border-radius: 30px;
+    border-radius: 5px;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .contact-button:hover {
-    background: var(--purple-dark);
-    transform: translateY(-2px);
+    background: #67465d;
+    transform: translateY(-3px);
 }
 
 .contact-button:disabled {
-    opacity: 0.6;
+    opacity: .6;
     cursor: not-allowed;
 }
 
@@ -612,50 +700,69 @@ nav {
 }
 
 .form-status.success {
-    color: #329c75;
+    color: #477d61;
 }
 
 .form-status.error {
-    color: #db6262;
+    color: #b44d59;
 }
 
-/* FOOTER */
+/* =========================
+   FOOTER
+========================= */
 
 footer {
-    background: #ecebfa;
-    border-top: 1px solid #e2e0f1;
-    padding: 28px 0;
+    background: #d9d3d6;
+    border-top: 1px solid var(--border);
+    padding: 27px 0;
     text-align: center;
 }
 
 footer p {
     font-size: 12px;
+    margin: 0;
 }
 
-/* ANIMATIONS */
+/* =========================
+   ANIMATIONS
+========================= */
 
-@keyframes float {
+@keyframes floating {
     0%, 100% {
         transform: translateY(0);
     }
+
     50% {
-        transform: translateY(-9px);
+        transform: translateY(-10px);
     }
 }
 
-.floating-note {
-    animation: float 4s ease-in-out infinite;
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .8s ease, transform .8s ease;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation: none !important;
-        transition: none !important;
-    }
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
 }
 
-/* RESPONSIVE */
+.delay-1 {
+    transition-delay: .12s;
+}
+
+.delay-2 {
+    transition-delay: .24s;
+}
+
+.delay-3 {
+    transition-delay: .36s;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
 
 @media (max-width: 900px) {
 
@@ -682,7 +789,7 @@ footer p {
     }
 
     .profile-wrapper {
-        margin-top: 35px;
+        margin-top: 30px;
     }
 
     .journey-card {
@@ -692,34 +799,20 @@ footer p {
     .project-image {
         min-height: 300px;
     }
-
-    .about-grid {
-        gap: 35px;
-    }
 }
 
 @media (max-width: 650px) {
 
-    .menu-button {
-        display: block;
+    .navbar-collapse {
+        background: rgba(243, 239, 241, .98);
+        padding: 15px;
+        border-radius: 7px;
+        margin-top: 10px;
+        border: 1px solid var(--border);
     }
 
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 78px;
-        left: 0;
-        width: 100%;
-        background: white;
-        flex-direction: column;
-        padding: 25px 7%;
-        gap: 20px;
-        border-bottom: 1px solid var(--border);
-        box-shadow: var(--shadow);
-    }
-
-    .nav-links.active {
-        display: flex;
+    .navbar-nav {
+        gap: 8px;
     }
 
     .skills-grid,
@@ -729,17 +822,16 @@ footer p {
 
     .profile-frame {
         width: 255px;
-        height: 315px;
+        height: 325px;
     }
 
     .profile-decoration {
-        width: 270px;
-        height: 315px;
+        width: 255px;
+        height: 325px;
     }
 
     .floating-note {
-        left: -10px;
-        bottom: 20px;
+        left: -5px;
     }
 
     .project-info {
@@ -757,7 +849,13 @@ footer p {
     .hero h1 {
         letter-spacing: -1px;
     }
+}
 
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }
 
 </style>
@@ -767,105 +865,136 @@ footer p {
 
 <div class="background-glow" id="backgroundGlow"></div>
 
-<!-- NAVIGATION -->
+<!-- =========================
+     NAVIGATION
+========================= -->
 
 <header>
 
-    <nav class="container">
+<nav class="navbar navbar-expand-lg container">
 
-        <a href="#home" class="logo">
-            Deborah<span>.</span>
-        </a>
+    <a href="#home" class="logo">
+        Deborah<span>.</span>
+    </a>
 
-        <button class="menu-button" id="menuButton"
-        aria-label="Open navigation" aria-expanded="false">
-            ☰
-        </button>
+    <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarMenu"
+        aria-label="Toggle navigation">
 
-        <ul class="nav-links" id="navLinks">
+        <i class="bi bi-list fs-2"></i>
 
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#interests">Interests</a></li>
-            <li><a href="#journey">My Journey</a></li>
-            <li><a href="#contact">Contact</a></li>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarMenu">
+
+        <ul class="navbar-nav ms-auto">
+
+            <li class="nav-item">
+                <a class="nav-link" href="#home">Home</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="#about">About</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="#interests">Interests</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="#journey">My Journey</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="#contact">Contact</a>
+            </li>
 
         </ul>
 
-    </nav>
+    </div>
+
+</nav>
 
 </header>
 
-<!-- HERO SECTION -->
+<!-- =========================
+     HERO
+========================= -->
 
 <section class="hero container" id="home">
 
-    <div class="hero-content">
+<div class="hero-content">
 
-        <div>
+    <div class="reveal">
 
-            <p class="hero-small">HELLO, I'M</p>
+        <p class="hero-small">HELLO, I'M</p>
 
-            <h1>
-                Deborah
-                <span>Amedin.</span>
-            </h1>
+        <h1>
+            Deborah
+            <span>Amedin.</span>
+        </h1>
 
-            <h3>Future Psychiatrist</h3>
+        <h3>Future Psychiatrist</h3>
 
-            <p class="hero-description">
-                Passionate about understanding the human mind,
-                exploring mental health and making a meaningful
-                difference in people's lives. My dream is to
-                become a psychiatrist and contribute to a world
-                where mental health is understood and valued.
-            </p>
+        <p class="hero-description">
+            Passionate about understanding the human mind,
+            exploring mental health and making a meaningful
+            difference in people's lives. My dream is to
+            become a psychiatrist and contribute to a world
+            where mental health is understood and valued.
+        </p>
 
-            <div class="hero-buttons">
+        <div class="hero-buttons">
 
-                <a href="#about" class="button primary-button">
-                    Discover My Story ↗
-                </a>
+            <a href="#about" class="custom-btn primary-btn">
+                Discover My Story <i class="bi bi-arrow-up-right"></i>
+            </a>
 
-                <a href="#contact" class="button secondary-button">
-                    Let's Connect
-                </a>
-
-            </div>
-
-        </div>
-
-        <div class="profile-wrapper">
-
-            <div class="profile-decoration"></div>
-
-            <div class="profile-frame">
-
-                <img src="images/profile.jpg"
-                     alt="Deborah Amedin profile picture">
-
-            </div>
-
-            <div class="floating-note">
-                ✦ Future in Psychiatry
-                <span>Driven by curiosity and purpose</span>
-            </div>
+            <a href="#contact" class="custom-btn secondary-btn">
+                Let's Connect
+            </a>
 
         </div>
 
     </div>
 
+    <div class="profile-wrapper reveal delay-2">
+
+        <div class="profile-decoration"></div>
+
+        <div class="profile-frame">
+
+            <img src="images/profile.jpg"
+                 alt="Deborah Amedin profile picture">
+
+        </div>
+
+        <div class="floating-note">
+            <i class="bi bi-stars"></i> Future in Psychiatry
+
+            <span>Driven by curiosity and purpose</span>
+        </div>
+
+    </div>
+
+</div>
+
 </section>
 
-<!-- ABOUT SECTION -->
+<!-- =========================
+     ABOUT
+========================= -->
 
-<section class="section container" id="about">
+<section class="section about-section" id="about">
 
-    <span class="section-label">01 — ABOUT ME</span>
+<div class="container">
+
+    <span class="section-label reveal">01 — ABOUT ME</span>
 
     <div class="about-grid">
 
-        <div class="about-text">
+        <div class="about-text reveal">
 
             <h2>
                 A little about <span>me.</span>
@@ -891,9 +1020,9 @@ footer p {
 
         </div>
 
-        <div class="about-card">
+        <div class="about-card reveal delay-2">
 
-            <h3>My Aspiration ✦</h3>
+            <h3>My Aspiration</h3>
 
             <p>
                 My goal is to become a psychiatrist, a medical
@@ -915,78 +1044,86 @@ footer p {
 
     </div>
 
+</div>
+
 </section>
 
-<!-- INTERESTS SECTION -->
+<!-- =========================
+     INTERESTS
+========================= -->
 
-<section class="section interests-section" id="interests">
+<section class="section container" id="interests">
 
-    <div class="container">
+    <span class="section-label reveal">02 — MY INTERESTS</span>
 
-        <span class="section-label">02 — MY INTERESTS</span>
+    <h2 class="reveal">
+        What inspires <span>me.</span>
+    </h2>
 
-        <h2>
-            What inspires <span>me.</span>
-        </h2>
+    <p class="reveal">
+        Areas I am curious about and hope to explore
+        throughout my academic and professional journey.
+    </p>
 
-        <p>
-            Areas I am curious about and hope to explore
-            throughout my academic and professional journey.
-        </p>
+    <div class="skills-grid">
 
-        <div class="skills-grid">
+        <div class="skill-card reveal">
 
-            <div class="skill-card">
-
-                <div class="skill-icon">🧠</div>
-
-                <h3>Human Mind</h3>
-
-                <p>
-                    Exploring how the brain works and how
-                    thoughts, emotions and behaviour connect.
-                </p>
-
+            <div class="skill-icon">
+                <i class="bi bi-brain"></i>
             </div>
 
-            <div class="skill-card">
+            <h3>Human Mind</h3>
 
-                <div class="skill-icon">💜</div>
+            <p>
+                Exploring how the brain works and how
+                thoughts, emotions and behaviour connect.
+            </p>
 
-                <h3>Mental Health</h3>
+        </div>
 
-                <p>
-                    Learning about mental well-being and
-                    the importance of mental health awareness.
-                </p>
+        <div class="skill-card reveal delay-1">
 
+            <div class="skill-icon">
+                <i class="bi bi-heart-pulse"></i>
             </div>
 
-            <div class="skill-card">
+            <h3>Mental Health</h3>
 
-                <div class="skill-icon">🔬</div>
+            <p>
+                Learning about mental well-being and
+                the importance of mental health awareness.
+            </p>
 
-                <h3>Medical Science</h3>
+        </div>
 
-                <p>
-                    Discovering scientific knowledge about
-                    the brain, nervous system and medicine.
-                </p>
+        <div class="skill-card reveal delay-2">
 
+            <div class="skill-icon">
+                <i class="bi bi-microscope"></i>
             </div>
 
-            <div class="skill-card">
+            <h3>Medical Science</h3>
 
-                <div class="skill-icon">🤝</div>
+            <p>
+                Discovering scientific knowledge about
+                the brain, nervous system and medicine.
+            </p>
 
-                <h3>Human Connection</h3>
+        </div>
 
-                <p>
-                    Appreciating empathy, communication
-                    and understanding different perspectives.
-                </p>
+        <div class="skill-card reveal delay-3">
 
+            <div class="skill-icon">
+                <i class="bi bi-people"></i>
             </div>
+
+            <h3>Human Connection</h3>
+
+            <p>
+                Appreciating empathy, communication
+                and understanding different perspectives.
+            </p>
 
         </div>
 
@@ -994,22 +1131,26 @@ footer p {
 
 </section>
 
-<!-- JOURNEY SECTION -->
+<!-- =========================
+     JOURNEY
+========================= -->
 
-<section class="section container" id="journey">
+<section class="section journey-section" id="journey">
 
-    <span class="section-label">03 — MY JOURNEY</span>
+<div class="container">
 
-    <h2>
+    <span class="section-label reveal">03 — MY JOURNEY</span>
+
+    <h2 class="reveal">
         Building my <span>future.</span>
     </h2>
 
-    <p>
+    <p class="reveal">
         Every big dream begins with curiosity, dedication
         and a willingness to learn.
     </p>
 
-    <div class="journey-card">
+    <div class="journey-card reveal">
 
         <div class="project-image">
 
@@ -1040,68 +1181,12 @@ footer p {
 
             </div>
 
-            <a href="#contact" class="button primary-button">
-                Connect With Me ↗
-            </a>
+            <div>
 
-        </div>
-
-    </div>
-
-</section>
-
-<!-- VALUES SECTION -->
-
-<section class="section values-section">
-
-    <div class="container">
-
-        <span class="section-label">04 — MY VALUES</span>
-
-        <h2>
-            Principles that <span>guide me.</span>
-        </h2>
-
-        <div class="values-grid">
-
-            <div class="value-card">
-
-                <div class="value-number">01</div>
-
-                <h3>Empathy</h3>
-
-                <p>
-                    Recognizing the importance of listening,
-                    compassion and understanding others
-                    without judgment.
-                </p>
-
-            </div>
-
-            <div class="value-card">
-
-                <div class="value-number">02</div>
-
-                <h3>Curiosity</h3>
-
-                <p>
-                    Staying eager to learn, ask questions
-                    and explore the complexity of the
-                    human mind.
-                </p>
-
-            </div>
-
-            <div class="value-card">
-
-                <div class="value-number">03</div>
-
-                <h3>Dedication</h3>
-
-                <p>
-                    Working towards my goals with patience,
-                    consistency and a commitment to growth.
-                </p>
+                <a href="#contact" class="custom-btn primary-btn">
+                    Connect With Me
+                    <i class="bi bi-arrow-up-right"></i>
+                </a>
 
             </div>
 
@@ -1109,26 +1194,91 @@ footer p {
 
     </div>
 
+</div>
+
 </section>
 
-<!-- CONTACT SECTION -->
+<!-- =========================
+     VALUES
+========================= -->
 
-<section class="section container contact" id="contact">
+<section class="section container">
 
-    <span class="section-label">05 — CONTACT</span>
+    <span class="section-label reveal">04 — MY VALUES</span>
 
-    <h2>
+    <h2 class="reveal">
+        Principles that <span>guide me.</span>
+    </h2>
+
+    <div class="values-grid">
+
+        <div class="value-card reveal">
+
+            <div class="value-number">01</div>
+
+            <h3>Empathy</h3>
+
+            <p>
+                Recognizing the importance of listening,
+                compassion and understanding others
+                without judgment.
+            </p>
+
+        </div>
+
+        <div class="value-card reveal delay-1">
+
+            <div class="value-number">02</div>
+
+            <h3>Curiosity</h3>
+
+            <p>
+                Staying eager to learn, ask questions
+                and explore the complexity of the
+                human mind.
+            </p>
+
+        </div>
+
+        <div class="value-card reveal delay-2">
+
+            <div class="value-number">03</div>
+
+            <h3>Dedication</h3>
+
+            <p>
+                Working towards my goals with patience,
+                consistency and a commitment to growth.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     CONTACT
+========================= -->
+
+<section class="section contact-section" id="contact">
+
+<div class="container contact">
+
+    <span class="section-label reveal">05 — CONTACT</span>
+
+    <h2 class="reveal">
         Let's <span>connect.</span>
     </h2>
 
-    <p>
+    <p class="reveal">
         Have a question, an interesting idea or simply
         want to connect? Send me a message below.
     </p>
 
     <form
         id="contactForm"
-        class="contact-form"
+        class="contact-form reveal"
         action="https://formspree.io/f/YOUR_FORM_ID"
         method="POST"
     >
@@ -1180,7 +1330,7 @@ footer p {
             class="contact-button"
             id="sendButton"
         >
-            Send Message ↗
+            Send Message <i class="bi bi-arrow-up-right"></i>
         </button>
 
         <p
@@ -1192,29 +1342,41 @@ footer p {
 
     </form>
 
+</div>
+
 </section>
 
-<!-- FOOTER -->
+<!-- =========================
+     FOOTER
+========================= -->
 
 <footer>
 
-    <div class="container">
+<div class="container">
 
-        <p>
-            © 2026 Deborah Amedin.
-            Designed with purpose and passion. ✦
-        </p>
+    <p>
+        © 2026 Deborah Amedin.
+        Designed with purpose and passion.
+    </p>
 
-    </div>
+</div>
 
 </footer>
 
+<!-- BOOTSTRAP JAVASCRIPT -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 <script>
 
-/* CURSOR BACKGROUND EFFECT */
+/* =========================
+   CURSOR GLOW
+========================= */
 
 const backgroundGlow =
     document.getElementById("backgroundGlow");
+
+let mouseTimer;
 
 document.addEventListener("mousemove", function(event) {
 
@@ -1223,41 +1385,81 @@ document.addEventListener("mousemove", function(event) {
 
 });
 
-/* MOBILE NAVIGATION */
+document.addEventListener("mouseleave", function() {
 
-const menuButton =
-    document.getElementById("menuButton");
-
-const navLinks =
-    document.getElementById("navLinks");
-
-menuButton.addEventListener("click", function() {
-
-    navLinks.classList.toggle("active");
-
-    const isOpen = navLinks.classList.contains("active");
-
-    menuButton.setAttribute("aria-expanded", isOpen);
-
-    menuButton.textContent = isOpen ? "✕" : "☰";
+    backgroundGlow.style.opacity = "0";
 
 });
 
-document.querySelectorAll(".nav-links a").forEach(function(link) {
+document.addEventListener("mouseenter", function() {
+
+    backgroundGlow.style.opacity = "1";
+
+});
+
+/* =========================
+   SCROLL REVEAL
+========================= */
+
+const revealElements =
+    document.querySelectorAll(".reveal");
+
+const observer = new IntersectionObserver(
+
+    function(entries) {
+
+        entries.forEach(function(entry) {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("active");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    },
+
+    {
+        threshold: 0.12,
+        rootMargin: "0px 0px -30px 0px"
+    }
+
+);
+
+revealElements.forEach(function(element) {
+
+    observer.observe(element);
+
+});
+
+/* =========================
+   NAVIGATION CLOSE
+========================= */
+
+document.querySelectorAll(".nav-link").forEach(function(link) {
 
     link.addEventListener("click", function() {
 
-        navLinks.classList.remove("active");
+        const navbar =
+            document.getElementById("navbarMenu");
 
-        menuButton.setAttribute("aria-expanded", "false");
+        const collapse =
+            bootstrap.Collapse.getInstance(navbar);
 
-        menuButton.textContent = "☰";
+        if (collapse) {
+            collapse.hide();
+        }
 
     });
 
 });
 
-/* CONTACT FORM */
+/* =========================
+   CONTACT FORM
+========================= */
 
 const contactForm =
     document.getElementById("contactForm");
@@ -1293,15 +1495,15 @@ contactForm.addEventListener("submit", async function(event) {
         });
 
         if (!response.ok) {
-            throw new Error("Message failed to send");
+            throw new Error("Message failed");
         }
 
+        contactForm.reset();
+
         formStatus.textContent =
-            "Message sent successfully! Thank you for reaching out.";
+            "Message is sent successfully.";
 
         formStatus.className = "form-status success";
-
-        contactForm.reset();
 
     } catch (error) {
 
@@ -1313,7 +1515,9 @@ contactForm.addEventListener("submit", async function(event) {
     } finally {
 
         sendButton.disabled = false;
-        sendButton.textContent = "Send Message ↗";
+
+        sendButton.innerHTML =
+            'Send Message <i class="bi bi-arrow-up-right"></i>';
 
     }
 
