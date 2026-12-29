@@ -4,38 +4,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Deborah Amedin | Future Psychiatrist</title>
 
-<!-- GOOGLE FONTS -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
-<!-- BOOTSTRAP 5 -->
+<!-- Bootstrap -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-<!-- BOOTSTRAP ICONS -->
+<!-- Bootstrap Icons -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
 <style>
-
-/* =========================
-   GENERAL
-========================= */
-
 :root {
-    --bg: #e9e7e8;
-    --surface: #f2eff0;
-    --surface-dark: #dcd7da;
-    --accent: #815d76;
-    --accent-light: #ad8fa6;
-    --accent-soft: #c5aebb;
-    --text: #302d32;
-    --gray: #777179;
-    --white: #faf8f9;
-    --border: rgba(78, 59, 73, .13);
-    --shadow: 0 15px 45px rgba(53, 39, 51, .09);
+    --bg: #29252a;
+    --surface: #332d34;
+    --surface-light: #3c343d;
+    --accent: #a17d91;
+    --accent-light: #c1a2b2;
+    --text: #eee8eb;
+    --muted: #b7aeb5;
+    --border: rgba(220, 195, 208, 0.13);
 }
 
 * {
@@ -46,696 +35,453 @@
 }
 
 body {
-    font-family: 'DM Sans', sans-serif;
     background: var(--bg);
     color: var(--text);
+    font-family: 'DM Sans', sans-serif;
     overflow-x: hidden;
-    line-height: 1.7;
 }
 
-a {
-    text-decoration: none;
-    color: inherit;
+::selection {
+    background: var(--accent);
+    color: white;
 }
 
-.container {
-    max-width: 1150px;
-}
-
-.section {
-    padding: 110px 0;
-}
-
-.section-label {
-    display: block;
-    color: var(--accent);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 3px;
-    margin-bottom: 18px;
-}
-
-h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(34px, 5vw, 49px);
-    line-height: 1.2;
-    margin-bottom: 22px;
-}
-
-h2 span {
-    color: var(--accent);
-}
-
-p {
-    color: var(--gray);
-}
-
-/* =========================
-   BACKGROUND EFFECTS
-========================= */
-
-.background-glow {
-    position: fixed;
-    width: 400px;
-    height: 400px;
-    border-radius: 50%;
-    background: rgba(145, 105, 135, .13);
-    filter: blur(100px);
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-    z-index: -1;
-    transition: opacity .3s;
-}
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: -2;
-    background:
-        radial-gradient(
-            circle at 90% 15%,
-            rgba(170, 145, 162, .16),
-            transparent 35%
-        ),
-        radial-gradient(
-            circle at 5% 75%,
-            rgba(190, 177, 181, .17),
-            transparent 35%
-        );
-}
-
-/* =========================
-   NAVIGATION
-========================= */
-
-header {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 1000;
-    background: rgba(233, 231, 232, .88);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid var(--border);
-}
+/* NAVBAR */
 
 .navbar {
-    min-height: 78px;
+    background: rgba(41, 37, 42, 0.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+    padding: 17px 0;
 }
 
-.logo {
-    font-size: 25px;
-    font-weight: 800;
-    color: var(--text);
-    letter-spacing: -1px;
+.navbar-brand {
+    color: var(--text) !important;
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 700;
 }
 
-.logo span {
-    color: var(--accent);
-}
-
-.navbar-nav {
-    gap: 27px;
+.navbar-brand span {
+    color: var(--accent-light);
 }
 
 .nav-link {
-    color: var(--gray) !important;
+    color: var(--muted) !important;
     font-size: 13px;
-    font-weight: 600;
-    transition: .3s;
-    position: relative;
-}
-
-.nav-link::after {
-    content: "";
-    position: absolute;
-    width: 0;
-    height: 2px;
-    bottom: 5px;
-    left: 8px;
-    background: var(--accent);
+    margin-left: 20px;
     transition: .3s;
 }
 
 .nav-link:hover {
-    color: var(--accent) !important;
-}
-
-.nav-link:hover::after {
-    width: calc(100% - 16px);
+    color: var(--accent-light) !important;
 }
 
 .navbar-toggler {
-    border: none;
-    box-shadow: none !important;
+    border-color: var(--border);
 }
 
-/* =========================
-   HERO
-========================= */
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* GENERAL */
+
+section {
+    padding: 100px 0;
+}
+
+.section-label {
+    color: var(--accent-light);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 45px);
+    margin-bottom: 20px;
+}
+
+.section-description {
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 600px;
+    font-size: 14px;
+}
+
+/* HERO */
 
 .hero {
     min-height: 100vh;
     display: flex;
     align-items: center;
-    padding-top: 110px;
-    padding-bottom: 60px;
+    position: relative;
+    padding-top: 120px;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: rgba(161, 125, 145, 0.10);
+    filter: blur(110px);
+    border-radius: 50%;
+    top: 5%;
+    right: -150px;
+    pointer-events: none;
 }
 
 .hero-content {
-    display: grid;
-    grid-template-columns: 1.15fr .85fr;
-    align-items: center;
-    gap: 70px;
-    width: 100%;
+    position: relative;
+    z-index: 2;
 }
 
 .hero-small {
-    color: var(--accent);
+    color: var(--accent-light);
     font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 4px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
     margin-bottom: 20px;
 }
 
 .hero h1 {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(48px, 7vw, 80px);
-    line-height: 1.08;
-    letter-spacing: -2px;
-    margin-bottom: 20px;
+    font-size: clamp(48px, 7vw, 82px);
+    line-height: 1.1;
+    margin-bottom: 22px;
 }
 
 .hero h1 span {
-    color: var(--accent);
-    display: block;
+    color: var(--accent-light);
 }
 
-.hero h3 {
-    font-size: 18px;
-    color: var(--accent);
-    font-weight: 600;
-    margin-bottom: 20px;
-}
-
-.hero-description {
-    max-width: 530px;
+.hero-text {
+    color: var(--muted);
     font-size: 15px;
-    margin-bottom: 32px;
+    line-height: 1.9;
+    max-width: 480px;
+    margin-bottom: 30px;
 }
 
-.hero-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-}
-
-.custom-btn {
+.main-btn {
     display: inline-block;
-    padding: 13px 25px;
+    background: var(--accent);
+    color: white;
+    padding: 13px 27px;
     border-radius: 5px;
+    text-decoration: none;
     font-size: 13px;
-    font-weight: 700;
-    transition: .35s;
+    font-weight: 600;
+    transition: .3s;
+    border: 1px solid var(--accent);
 }
 
-.primary-btn {
-    background: var(--accent);
-    color: white;
-    box-shadow: 0 8px 20px rgba(129, 93, 118, .2);
-}
-
-.primary-btn:hover {
-    background: #67465d;
-    color: white;
-    transform: translateY(-4px);
-    box-shadow: 0 12px 25px rgba(129, 93, 118, .3);
-}
-
-.secondary-btn {
-    border: 1px solid rgba(129, 93, 118, .4);
-    color: var(--accent);
+.main-btn:hover {
     background: transparent;
+    color: var(--accent-light);
+    transform: translateY(-3px);
 }
 
-.secondary-btn:hover {
-    background: var(--accent);
-    color: white;
-    transform: translateY(-4px);
+.outline-btn {
+    display: inline-block;
+    color: var(--text);
+    padding: 13px 27px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+    border: 1px solid var(--border);
+    margin-left: 10px;
+    transition: .3s;
 }
 
-/* =========================
-   PROFILE IMAGE
-========================= */
+.outline-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent-light);
+}
 
-.profile-wrapper {
-    display: flex;
-    justify-content: center;
+.hero-image-wrapper {
     position: relative;
+    width: 340px;
+    max-width: 100%;
+    margin: auto;
 }
 
-.profile-frame {
-    width: 325px;
-    height: 410px;
-    padding: 10px;
-    background: #f5f1f3;
-    border: 1px solid rgba(129, 93, 118, .3);
-    border-radius: 180px 180px 12px 12px;
-    box-shadow: var(--shadow);
-    transform: rotate(3deg);
-    position: relative;
-    z-index: 2;
+.hero-image {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    border-radius: 170px 170px 12px 12px;
+    border: 1px solid rgba(193, 162, 178, .35);
+    filter: saturate(.8);
     transition: .5s;
 }
 
-.profile-frame:hover {
-    transform: rotate(0deg) translateY(-8px);
+.hero-image:hover {
+    transform: translateY(-7px);
+    filter: saturate(1);
 }
 
-.profile-frame img {
+.image-decoration {
+    position: absolute;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    border-radius: 170px 170px 8px 8px;
-    transform: rotate(-3deg);
-    transition: .5s;
-}
-
-.profile-frame:hover img {
-    transform: rotate(0deg);
-}
-
-.profile-decoration {
-    position: absolute;
-    width: 325px;
-    height: 410px;
-    border: 2px solid var(--accent-light);
-    border-radius: 180px 180px 12px 12px;
-    transform: rotate(-5deg);
-    top: 8px;
+    border: 1px solid var(--accent);
+    border-radius: 170px 170px 12px 12px;
+    top: 15px;
+    left: 15px;
+    z-index: -1;
 }
 
 .floating-note {
     position: absolute;
-    bottom: 35px;
-    left: -15px;
-    z-index: 3;
-    background: #f8f5f6;
-    padding: 15px 20px;
-    border-radius: 7px;
-    box-shadow: var(--shadow);
-    border-left: 3px solid var(--accent);
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--accent);
-    animation: floating 4s ease-in-out infinite;
+    bottom: 30px;
+    left: -55px;
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    padding: 16px 20px;
+    border-radius: 8px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.2);
+}
+
+.floating-note i {
+    color: var(--accent-light);
+    margin-right: 8px;
 }
 
 .floating-note span {
-    display: block;
-    font-size: 10px;
-    color: var(--gray);
-    font-weight: 400;
+    font-size: 12px;
+    color: var(--text);
 }
 
-/* =========================
-   ABOUT
-========================= */
+/* ABOUT */
 
-.about-section {
-    background: rgba(215, 208, 211, .45);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-}
-
-.about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 65px;
-    align-items: center;
-}
-
-.about-text p {
-    font-size: 15px;
-    margin-bottom: 17px;
+.about {
+    background: #302b31;
 }
 
 .about-card {
-    padding: 40px;
-    background: rgba(245, 241, 243, .8);
-    border: 1px solid rgba(129, 93, 118, .2);
-    box-shadow: var(--shadow);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 35px;
     border-radius: 10px;
-    position: relative;
-    overflow: hidden;
-    transition: .35s;
-}
-
-.about-card::before {
-    content: "";
-    position: absolute;
-    width: 5px;
     height: 100%;
-    background: var(--accent);
-    top: 0;
-    left: 0;
+    transition: .3s;
 }
 
 .about-card:hover {
-    transform: translateY(-6px);
+    transform: translateY(-5px);
+    border-color: rgba(193, 162, 178, .4);
 }
 
-.about-card h3 {
-    font-family: 'Playfair Display', serif;
-    color: var(--accent);
-    font-size: 25px;
+.about-card i {
+    font-size: 27px;
+    color: var(--accent-light);
     margin-bottom: 20px;
+    display: inline-block;
+}
+
+.about-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    margin-bottom: 12px;
 }
 
 .about-card p {
-    font-size: 14px;
-    margin-bottom: 15px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
 }
 
-/* =========================
-   INTERESTS
-========================= */
+/* INTERESTS */
 
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-    margin-top: 40px;
-}
-
-.skill-card {
-    background: rgba(245, 243, 244, .8);
-    padding: 30px 23px;
+.interest-card {
+    background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 9px;
-    transition: .4s;
-    position: relative;
-    overflow: hidden;
-}
-
-.skill-card::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    height: 3px;
-    width: 0;
-    background: var(--accent);
-    transition: .4s;
-}
-
-.skill-card:hover {
-    transform: translateY(-9px);
-    box-shadow: var(--shadow);
-    border-color: rgba(129, 93, 118, .4);
-}
-
-.skill-card:hover::after {
-    width: 100%;
-}
-
-.skill-icon {
-    width: 53px;
-    height: 53px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #ded5dc;
+    padding: 30px;
     border-radius: 8px;
-    color: var(--accent);
-    font-size: 25px;
-    margin-bottom: 22px;
+    height: 100%;
+    transition: .3s;
 }
 
-.skill-card h3 {
-    font-size: 16px;
+.interest-card:hover {
+    background: var(--surface-light);
+    transform: translateY(-6px);
+}
+
+.interest-card i {
+    font-size: 25px;
+    color: var(--accent-light);
+    margin-bottom: 18px;
+}
+
+.interest-card h5 {
+    font-family: 'Playfair Display', serif;
     margin-bottom: 10px;
 }
 
-.skill-card p {
+.interest-card p {
+    color: var(--muted);
     font-size: 13px;
+    line-height: 1.8;
 }
 
-/* =========================
-   JOURNEY
-========================= */
+/* JOURNEY */
 
-.journey-section {
-    background: rgba(215, 208, 211, .45);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
+.journey {
+    background: #302b31;
 }
 
-.journey-card {
-    display: grid;
-    grid-template-columns: .9fr 1.1fr;
-    background: #f3eff1;
+.journey-image {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 8px;
+    filter: saturate(.7);
+}
+
+.journey-box {
+    border-left: 2px solid var(--accent);
+    padding-left: 25px;
+    margin-top: 30px;
+}
+
+.journey-box h5 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 10px;
+}
+
+.journey-box p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* VALUES */
+
+.value-box {
+    text-align: center;
+    padding: 30px 20px;
     border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-    margin-top: 40px;
-    box-shadow: var(--shadow);
-    transition: .4s;
+    border-radius: 8px;
+    height: 100%;
+    transition: .3s;
 }
 
-.journey-card:hover {
+.value-box:hover {
+    background: var(--surface);
     transform: translateY(-5px);
 }
 
-.project-image {
-    min-height: 350px;
-    overflow: hidden;
+.value-box i {
+    color: var(--accent-light);
+    font-size: 26px;
+    margin-bottom: 15px;
 }
 
-.project-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: .6s;
-}
-
-.journey-card:hover .project-image img {
-    transform: scale(1.06);
-}
-
-.project-info {
-    padding: 42px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.project-info h3 {
+.value-box h5 {
     font-family: 'Playfair Display', serif;
-    font-size: 27px;
-    margin-bottom: 17px;
+    font-size: 17px;
 }
 
-.project-info p {
-    font-size: 14px;
-    margin-bottom: 22px;
-}
-
-.project-tags {
-    display: flex;
-    gap: 9px;
-    flex-wrap: wrap;
-    margin-bottom: 25px;
-}
-
-.project-tags span {
-    background: #ded5dc;
-    color: var(--accent);
-    padding: 7px 13px;
-    border-radius: 3px;
-    font-size: 11px;
-    font-weight: 700;
-}
-
-/* =========================
-   VALUES
-========================= */
-
-.values-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-    margin-top: 40px;
-}
-
-.value-card {
-    padding: 32px;
-    background: rgba(245, 243, 244, .8);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    transition: .35s;
-}
-
-.value-card:hover {
-    transform: translateY(-7px);
-    box-shadow: var(--shadow);
-}
-
-.value-number {
-    font-size: 35px;
-    font-weight: 800;
-    color: #bbaab5;
-    margin-bottom: 12px;
-}
-
-.value-card h3 {
-    color: var(--accent);
-    font-family: 'Playfair Display', serif;
-    font-size: 22px;
-    margin-bottom: 12px;
-}
-
-.value-card p {
-    font-size: 13px;
-}
-
-/* =========================
-   CONTACT
-========================= */
-
-.contact-section {
-    background: rgba(215, 208, 211, .45);
-    border-top: 1px solid var(--border);
-}
+/* CONTACT */
 
 .contact {
-    text-align: center;
+    background: #302b31;
 }
 
-.contact > p {
-    max-width: 550px;
-    margin: auto;
-    font-size: 14px;
+.contact-info {
+    background: var(--surface);
+    padding: 35px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    height: 100%;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.contact-item i {
+    color: var(--accent-light);
+    font-size: 20px;
+}
+
+.contact-item p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
 }
 
 .contact-form {
-    max-width: 620px;
-    margin: 40px auto 0;
-    text-align: left;
-    background: #f3eff1;
+    background: var(--surface);
     padding: 35px;
+    border-radius: 8px;
     border: 1px solid var(--border);
-    border-radius: 10px;
-    box-shadow: var(--shadow);
 }
 
-.form-group {
-    margin-bottom: 22px;
-}
-
-.form-group label {
-    display: block;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 9px;
-}
-
-.form-group input,
-.form-group textarea {
-    width: 100%;
-    padding: 15px;
-    background: #e8e3e6;
-    border: 1px solid #d9d0d6;
-    border-radius: 5px;
+.form-control {
+    background: #29252a;
+    border: 1px solid var(--border);
     color: var(--text);
-    font-family: inherit;
-    font-size: 14px;
-    outline: none;
-    transition: .3s;
+    padding: 13px;
+    font-size: 13px;
+    margin-bottom: 17px;
+    border-radius: 5px;
 }
 
-.form-group input:focus,
-.form-group textarea:focus {
-    background: #f8f5f6;
+.form-control:focus {
+    background: #29252a;
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(129, 93, 118, .1);
+    color: var(--text);
+    box-shadow: 0 0 0 3px rgba(161,125,145,.12);
 }
 
-.form-group textarea {
+.form-control::placeholder {
+    color: #938992;
+}
+
+textarea.form-control {
+    min-height: 130px;
     resize: vertical;
 }
 
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-    color: #989097;
-}
-
-.contact-button {
-    background: var(--accent);
-    color: white;
-    padding: 14px 27px;
-    border: none;
-    border-radius: 5px;
+.success-message {
+    display: none;
+    color: var(--accent-light);
     font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: .3s;
-}
-
-.contact-button:hover {
-    background: #67465d;
-    transform: translateY(-3px);
-}
-
-.contact-button:disabled {
-    opacity: .6;
-    cursor: not-allowed;
-}
-
-.form-status {
     margin-top: 18px;
-    font-size: 13px;
-    font-weight: 600;
+    letter-spacing: .3px;
 }
 
-.form-status.success {
-    color: #477d61;
-}
-
-.form-status.error {
-    color: #b44d59;
-}
-
-/* =========================
-   FOOTER
-========================= */
+/* FOOTER */
 
 footer {
-    background: #d9d3d6;
+    background: #242126;
     border-top: 1px solid var(--border);
-    padding: 27px 0;
+    padding: 25px 0;
     text-align: center;
 }
 
 footer p {
+    color: var(--muted);
     font-size: 12px;
     margin: 0;
 }
 
-/* =========================
-   ANIMATIONS
-========================= */
-
-@keyframes floating {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-10px);
-    }
+footer span {
+    color: var(--accent-light);
 }
+
+/* SCROLL REVEAL */
 
 .reveal {
     opacity: 0;
@@ -748,779 +494,474 @@ footer p {
     transform: translateY(0);
 }
 
-.delay-1 {
-    transition-delay: .12s;
+/* CURSOR GLOW */
+
+.cursor-glow {
+    position: fixed;
+    width: 250px;
+    height: 250px;
+    background: rgba(161, 125, 145, .07);
+    border-radius: 50%;
+    filter: blur(65px);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 0;
 }
 
-.delay-2 {
-    transition-delay: .24s;
-}
+/* RESPONSIVE */
 
-.delay-3 {
-    transition-delay: .36s;
-}
-
-/* =========================
-   RESPONSIVE
-========================= */
-
-@media (max-width: 900px) {
-
-    .hero-content,
-    .about-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .hero-content {
+@media(max-width: 991px) {
+    .hero {
         text-align: center;
+        padding-top: 140px;
     }
 
-    .hero-description {
+    .hero-text {
         margin-left: auto;
         margin-right: auto;
     }
 
-    .hero-buttons {
-        justify-content: center;
-    }
-
-    .skills-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .profile-wrapper {
-        margin-top: 30px;
-    }
-
-    .journey-card {
-        grid-template-columns: 1fr;
-    }
-
-    .project-image {
-        min-height: 300px;
-    }
-}
-
-@media (max-width: 650px) {
-
-    .navbar-collapse {
-        background: rgba(243, 239, 241, .98);
-        padding: 15px;
-        border-radius: 7px;
-        margin-top: 10px;
-        border: 1px solid var(--border);
-    }
-
-    .navbar-nav {
-        gap: 8px;
-    }
-
-    .skills-grid,
-    .values-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .profile-frame {
-        width: 255px;
-        height: 325px;
-    }
-
-    .profile-decoration {
-        width: 255px;
-        height: 325px;
+    .hero-image-wrapper {
+        margin-top: 65px;
     }
 
     .floating-note {
-        left: -5px;
+        left: -15px;
     }
+}
 
-    .project-info {
-        padding: 27px;
-    }
-
-    .contact-form {
-        padding: 23px;
-    }
-
-    .section {
+@media(max-width: 576px) {
+    section {
         padding: 75px 0;
     }
 
-    .hero h1 {
-        letter-spacing: -1px;
+    .hero-image {
+        height: 360px;
+    }
+
+    .floating-note {
+        left: 0;
+        bottom: 15px;
+    }
+
+    .outline-btn {
+        margin-left: 0;
+        margin-top: 12px;
+    }
+
+    .contact-form,
+    .contact-info {
+        padding: 25px;
     }
 }
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-    }
-}
-
 </style>
 </head>
 
 <body>
 
-<div class="background-glow" id="backgroundGlow"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
 
-<!-- =========================
-     NAVIGATION
-========================= -->
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+<div class="container">
 
-<header>
+<a class="navbar-brand" href="#home">Deborah<span>.</span></a>
 
-<nav class="navbar navbar-expand-lg container">
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+<span class="navbar-toggler-icon"></span>
+</button>
 
-    <a href="#home" class="logo">
-        Deborah<span>.</span>
-    </a>
+<div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#interests">Interests</a></li>
+<li class="nav-item"><a class="nav-link" href="#journey">My Journey</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+</ul>
+</div>
 
-    <button class="navbar-toggler" type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#navbarMenu"
-        aria-label="Toggle navigation">
-
-        <i class="bi bi-list fs-2"></i>
-
-    </button>
-
-    <div class="collapse navbar-collapse" id="navbarMenu">
-
-        <ul class="navbar-nav ms-auto">
-
-            <li class="nav-item">
-                <a class="nav-link" href="#home">Home</a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link" href="#about">About</a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link" href="#interests">Interests</a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link" href="#journey">My Journey</a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link" href="#contact">Contact</a>
-            </li>
-
-        </ul>
-
-    </div>
-
+</div>
 </nav>
 
-</header>
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="container">
+<div class="row align-items-center">
 
-<!-- =========================
-     HERO
-========================= -->
+<div class="col-lg-7 hero-content reveal">
 
-<section class="hero container" id="home">
+<p class="hero-small">Hello, welcome to my world</p>
 
-<div class="hero-content">
+<h1>Deborah <span>Amedin</span></h1>
 
-    <div class="reveal">
+<p class="hero-text">
+A curious mind with a passion for understanding people, exploring the human mind, and making a meaningful difference. I aspire to become a psychiatrist and contribute to a world where mental well-being matters.
+</p>
 
-        <p class="hero-small">HELLO, I'M</p>
+<a href="#about" class="main-btn">Discover More <i class="bi bi-arrow-up-right"></i></a>
 
-        <h1>
-            Deborah
-            <span>Amedin.</span>
-        </h1>
-
-        <h3>Future Psychiatrist</h3>
-
-        <p class="hero-description">
-            Passionate about understanding the human mind,
-            exploring mental health and making a meaningful
-            difference in people's lives. My dream is to
-            become a psychiatrist and contribute to a world
-            where mental health is understood and valued.
-        </p>
-
-        <div class="hero-buttons">
-
-            <a href="#about" class="custom-btn primary-btn">
-                Discover My Story <i class="bi bi-arrow-up-right"></i>
-            </a>
-
-            <a href="#contact" class="custom-btn secondary-btn">
-                Let's Connect
-            </a>
-
-        </div>
-
-    </div>
-
-    <div class="profile-wrapper reveal delay-2">
-
-        <div class="profile-decoration"></div>
-
-        <div class="profile-frame">
-
-            <img src="images/profile.jpg"
-                 alt="Deborah Amedin profile picture">
-
-        </div>
-
-        <div class="floating-note">
-            <i class="bi bi-stars"></i> Future in Psychiatry
-
-            <span>Driven by curiosity and purpose</span>
-        </div>
-
-    </div>
+<a href="#contact" class="outline-btn">Get In Touch</a>
 
 </div>
 
+<div class="col-lg-5 reveal">
+<div class="hero-image-wrapper">
+
+<img src="images/profile.jpg" class="hero-image" alt="Deborah Amedin">
+
+<div class="image-decoration"></div>
+
+<div class="floating-note">
+<i class="bi bi-stars"></i>
+<span>Dreaming with purpose</span>
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
 </section>
 
-<!-- =========================
-     ABOUT
-========================= -->
-
-<section class="section about-section" id="about">
-
+<!-- ABOUT -->
+<section class="about" id="about">
 <div class="container">
 
-    <span class="section-label reveal">01 — ABOUT ME</span>
-
-    <div class="about-grid">
-
-        <div class="about-text reveal">
-
-            <h2>
-                A little about <span>me.</span>
-            </h2>
-
-            <p>
-                Hello! My name is Deborah Amedin. I am an
-                aspiring medical professional with a strong
-                interest in psychiatry and mental health.
-            </p>
-
-            <p>
-                I believe understanding people goes beyond
-                what we see on the surface. Every individual
-                has a unique story, experience and perspective
-                worth understanding.
-            </p>
-
-            <p>
-                I hope to pursue a career where science,
-                compassion and human connection come together.
-            </p>
-
-        </div>
-
-        <div class="about-card reveal delay-2">
-
-            <h3>My Aspiration</h3>
-
-            <p>
-                My goal is to become a psychiatrist, a medical
-                doctor who specializes in mental health.
-            </p>
-
-            <p>
-                I am interested in learning about the brain,
-                human behaviour, emotions and the different
-                factors that influence mental well-being.
-            </p>
-
-            <p>
-                I look forward to developing the knowledge,
-                experience and skills needed for this journey.
-            </p>
-
-        </div>
-
-    </div>
-
+<div class="text-center mb-5 reveal">
+<p class="section-label">Get to know me</p>
+<h2 class="section-title">A Little About Me</h2>
+<p class="section-description mx-auto">
+I believe that understanding people is one of the most meaningful ways to understand the world.
+</p>
 </div>
 
+<div class="row g-4">
+
+<div class="col-md-4 reveal">
+<div class="about-card">
+<i class="bi bi-person-heart"></i>
+<h4>Who I Am</h4>
+<p>
+I am someone who enjoys learning, discovering new perspectives, and understanding what makes people who they are.
+</p>
+</div>
+</div>
+
+<div class="col-md-4 reveal">
+<div class="about-card">
+<i class="bi bi-lightbulb"></i>
+<h4>My Mindset</h4>
+<p>
+I value curiosity, personal growth, compassion, and the courage to keep learning even when things are challenging.
+</p>
+</div>
+</div>
+
+<div class="col-md-4 reveal">
+<div class="about-card">
+<i class="bi bi-stars"></i>
+<h4>My Vision</h4>
+<p>
+My goal is to build a future where I can use knowledge and empathy to make a positive impact on people's lives.
+</p>
+</div>
+</div>
+
+</div>
+</div>
 </section>
 
-<!-- =========================
-     INTERESTS
-========================= -->
-
-<section class="section container" id="interests">
-
-    <span class="section-label reveal">02 — MY INTERESTS</span>
-
-    <h2 class="reveal">
-        What inspires <span>me.</span>
-    </h2>
-
-    <p class="reveal">
-        Areas I am curious about and hope to explore
-        throughout my academic and professional journey.
-    </p>
-
-    <div class="skills-grid">
-
-        <div class="skill-card reveal">
-
-            <div class="skill-icon">
-                <i class="bi bi-brain"></i>
-            </div>
-
-            <h3>Human Mind</h3>
-
-            <p>
-                Exploring how the brain works and how
-                thoughts, emotions and behaviour connect.
-            </p>
-
-        </div>
-
-        <div class="skill-card reveal delay-1">
-
-            <div class="skill-icon">
-                <i class="bi bi-heart-pulse"></i>
-            </div>
-
-            <h3>Mental Health</h3>
-
-            <p>
-                Learning about mental well-being and
-                the importance of mental health awareness.
-            </p>
-
-        </div>
-
-        <div class="skill-card reveal delay-2">
-
-            <div class="skill-icon">
-                <i class="bi bi-microscope"></i>
-            </div>
-
-            <h3>Medical Science</h3>
-
-            <p>
-                Discovering scientific knowledge about
-                the brain, nervous system and medicine.
-            </p>
-
-        </div>
-
-        <div class="skill-card reveal delay-3">
-
-            <div class="skill-icon">
-                <i class="bi bi-people"></i>
-            </div>
-
-            <h3>Human Connection</h3>
-
-            <p>
-                Appreciating empathy, communication
-                and understanding different perspectives.
-            </p>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- =========================
-     JOURNEY
-========================= -->
-
-<section class="section journey-section" id="journey">
-
+<!-- INTERESTS -->
+<section id="interests">
 <div class="container">
 
-    <span class="section-label reveal">03 — MY JOURNEY</span>
-
-    <h2 class="reveal">
-        Building my <span>future.</span>
-    </h2>
-
-    <p class="reveal">
-        Every big dream begins with curiosity, dedication
-        and a willingness to learn.
-    </p>
-
-    <div class="journey-card reveal">
-
-        <div class="project-image">
-
-            <img src="images/psychiatry.jpg"
-                 alt="Medical books and mental health learning">
-
-        </div>
-
-        <div class="project-info">
-
-            <h3>My Path to Psychiatry</h3>
-
-            <p>
-                I aspire to pursue medical education and
-                eventually specialize in psychiatry.
-                I am interested in understanding mental
-                health conditions, the science behind them
-                and how medical professionals support
-                individuals experiencing mental health challenges.
-            </p>
-
-            <div class="project-tags">
-
-                <span>Medical Education</span>
-                <span>Psychiatry</span>
-                <span>Neuroscience</span>
-                <span>Mental Health</span>
-
-            </div>
-
-            <div>
-
-                <a href="#contact" class="custom-btn primary-btn">
-                    Connect With Me
-                    <i class="bi bi-arrow-up-right"></i>
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
+<div class="mb-5 reveal">
+<p class="section-label">What inspires me</p>
+<h2 class="section-title">My Interests</h2>
+<p class="section-description">
+The things I enjoy learning about and exploring help shape the person I am becoming.
+</p>
 </div>
 
-</section>
+<div class="row g-4">
 
-<!-- =========================
-     VALUES
-========================= -->
-
-<section class="section container">
-
-    <span class="section-label reveal">04 — MY VALUES</span>
-
-    <h2 class="reveal">
-        Principles that <span>guide me.</span>
-    </h2>
-
-    <div class="values-grid">
-
-        <div class="value-card reveal">
-
-            <div class="value-number">01</div>
-
-            <h3>Empathy</h3>
-
-            <p>
-                Recognizing the importance of listening,
-                compassion and understanding others
-                without judgment.
-            </p>
-
-        </div>
-
-        <div class="value-card reveal delay-1">
-
-            <div class="value-number">02</div>
-
-            <h3>Curiosity</h3>
-
-            <p>
-                Staying eager to learn, ask questions
-                and explore the complexity of the
-                human mind.
-            </p>
-
-        </div>
-
-        <div class="value-card reveal delay-2">
-
-            <div class="value-number">03</div>
-
-            <h3>Dedication</h3>
-
-            <p>
-                Working towards my goals with patience,
-                consistency and a commitment to growth.
-            </p>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- =========================
-     CONTACT
-========================= -->
-
-<section class="section contact-section" id="contact">
-
-<div class="container contact">
-
-    <span class="section-label reveal">05 — CONTACT</span>
-
-    <h2 class="reveal">
-        Let's <span>connect.</span>
-    </h2>
-
-    <p class="reveal">
-        Have a question, an interesting idea or simply
-        want to connect? Send me a message below.
-    </p>
-
-    <form
-        id="contactForm"
-        class="contact-form reveal"
-        action="https://formspree.io/f/YOUR_FORM_ID"
-        method="POST"
-    >
-
-        <div class="form-group">
-
-            <label for="name">Your Name</label>
-
-            <input
-                type="text"
-                id="name"
-                name="name"
-                placeholder="Enter your name"
-                required
-            >
-
-        </div>
-
-        <div class="form-group">
-
-            <label for="email">Your Email</label>
-
-            <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="Enter your email"
-                required
-            >
-
-        </div>
-
-        <div class="form-group">
-
-            <label for="message">Your Message</label>
-
-            <textarea
-                id="message"
-                name="message"
-                rows="6"
-                placeholder="Write your message here..."
-                required
-            ></textarea>
-
-        </div>
-
-        <button
-            type="submit"
-            class="contact-button"
-            id="sendButton"
-        >
-            Send Message <i class="bi bi-arrow-up-right"></i>
-        </button>
-
-        <p
-            id="formStatus"
-            class="form-status"
-            aria-live="polite"
-            role="status"
-        ></p>
-
-    </form>
-
+<div class="col-md-4 reveal">
+<div class="interest-card">
+<i class="bi bi-brain"></i>
+<h5>Psychology</h5>
+<p>
+Exploring human behavior, emotions, thoughts, and the fascinating complexity of the mind.
+</p>
+</div>
 </div>
 
+<div class="col-md-4 reveal">
+<div class="interest-card">
+<i class="bi bi-book"></i>
+<h5>Learning</h5>
+<p>
+Discovering new ideas, gaining knowledge, and continuously developing new perspectives.
+</p>
+</div>
+</div>
+
+<div class="col-md-4 reveal">
+<div class="interest-card">
+<i class="bi bi-palette"></i>
+<h5>Creativity</h5>
+<p>
+Appreciating art, creativity, and the different ways people express themselves.
+</p>
+</div>
+</div>
+
+<div class="col-md-4 reveal">
+<div class="interest-card">
+<i class="bi bi-globe"></i>
+<h5>Exploration</h5>
+<p>
+Learning about different cultures, experiences, and ways of seeing the world.
+</p>
+</div>
+</div>
+
+<div class="col-md-4 reveal">
+<div class="interest-card">
+<i class="bi bi-heart"></i>
+<h5>Human Connection</h5>
+<p>
+Understanding different perspectives and appreciating meaningful conversations.
+</p>
+</div>
+</div>
+
+<div class="col-md-4 reveal">
+<div class="interest-card">
+<i class="bi bi-flower1"></i>
+<h5>Personal Growth</h5>
+<p>
+Becoming more thoughtful, confident, knowledgeable, and open to new experiences.
+</p>
+</div>
+</div>
+
+</div>
+</div>
 </section>
 
-<!-- =========================
-     FOOTER
-========================= -->
+<!-- JOURNEY -->
+<section class="journey" id="journey">
+<div class="container">
 
+<div class="row align-items-center g-5">
+
+<div class="col-lg-5 reveal">
+<img src="images/psychiatry.jpg" class="journey-image" alt="Psychiatry and mental well-being">
+</div>
+
+<div class="col-lg-7 reveal">
+
+<p class="section-label">Looking ahead</p>
+<h2 class="section-title">My Journey Towards Psychiatry</h2>
+
+<p class="section-description">
+I aspire to pursue psychiatry because I find the human mind fascinating. I want to understand mental health more deeply and learn how to support people through knowledge, compassion, and professional care.
+</p>
+
+<div class="journey-box">
+<h5>Learn</h5>
+<p>Build a strong foundation in science and develop a deeper understanding of the human mind.</p>
+</div>
+
+<div class="journey-box">
+<h5>Grow</h5>
+<p>Develop the knowledge, patience, communication, and critical thinking needed for the future.</p>
+</div>
+
+<div class="journey-box">
+<h5>Make a Difference</h5>
+<p>Work towards a future where I can contribute to mental health awareness and well-being.</p>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- VALUES -->
+<section>
+<div class="container">
+
+<div class="text-center mb-5 reveal">
+<p class="section-label">What matters to me</p>
+<h2 class="section-title">My Values</h2>
+</div>
+
+<div class="row g-4">
+
+<div class="col-6 col-md-3 reveal">
+<div class="value-box">
+<i class="bi bi-heart-pulse"></i>
+<h5>Compassion</h5>
+</div>
+</div>
+
+<div class="col-6 col-md-3 reveal">
+<div class="value-box">
+<i class="bi bi-lightbulb"></i>
+<h5>Curiosity</h5>
+</div>
+</div>
+
+<div class="col-6 col-md-3 reveal">
+<div class="value-box">
+<i class="bi bi-award"></i>
+<h5>Growth</h5>
+</div>
+</div>
+
+<div class="col-6 col-md-3 reveal">
+<div class="value-box">
+<i class="bi bi-shield-check"></i>
+<h5>Integrity</h5>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+<div class="container">
+
+<div class="text-center mb-5 reveal">
+<p class="section-label">Let's connect</p>
+<h2 class="section-title">Get In Touch</h2>
+<p class="section-description mx-auto">
+Have a question or just want to say hello? Feel free to leave a message.
+</p>
+</div>
+
+<div class="row g-4">
+
+<div class="col-lg-5 reveal">
+<div class="contact-info">
+
+<h3 class="section-title" style="font-size:27px;">Let's Talk</h3>
+
+<p class="section-description">
+I would love to hear from you. Feel free to reach out through the message form.
+</p>
+
+<div class="contact-item">
+<i class="bi bi-envelope"></i>
+<p>Email communication</p>
+</div>
+
+<div class="contact-item">
+<i class="bi bi-chat-dots"></i>
+<p>Questions and conversations</p>
+</div>
+
+<div class="contact-item">
+<i class="bi bi-geo-alt"></i>
+<p>Ethiopia</p>
+</div>
+
+</div>
+</div>
+
+<div class="col-lg-7 reveal">
+<div class="contact-form">
+
+<form id="contactForm">
+
+<input type="text" class="form-control" placeholder="Your Name" required>
+
+<input type="email" class="form-control" placeholder="Your Email" required>
+
+<input type="text" class="form-control" placeholder="Subject" required>
+
+<textarea class="form-control" placeholder="Write your message..." required></textarea>
+
+<button type="submit" class="main-btn">
+Send Message <i class="bi bi-send"></i>
+</button>
+
+<p class="success-message" id="successMessage">
+message sent successfully.
+</p>
+
+</form>
+
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
 <footer>
-
 <div class="container">
-
-    <p>
-        © 2026 Deborah Amedin.
-        Designed with purpose and passion.
-    </p>
-
+<p>© 2026 <span>Deborah Amedin</span>. Made with purpose.</p>
 </div>
-
 </footer>
 
-<!-- BOOTSTRAP JAVASCRIPT -->
-
+<!-- JAVASCRIPT -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
 
-/* =========================
-   CURSOR GLOW
-========================= */
+// CONTACT FORM: SIMULATED SUCCESS MESSAGE
+const contactForm = document.getElementById("contactForm");
+const successMessage = document.getElementById("successMessage");
 
-const backgroundGlow =
-    document.getElementById("backgroundGlow");
-
-let mouseTimer;
-
-document.addEventListener("mousemove", function(event) {
-
-    backgroundGlow.style.left = event.clientX + "px";
-    backgroundGlow.style.top = event.clientY + "px";
-
-});
-
-document.addEventListener("mouseleave", function() {
-
-    backgroundGlow.style.opacity = "0";
-
-});
-
-document.addEventListener("mouseenter", function() {
-
-    backgroundGlow.style.opacity = "1";
-
-});
-
-/* =========================
-   SCROLL REVEAL
-========================= */
-
-const revealElements =
-    document.querySelectorAll(".reveal");
-
-const observer = new IntersectionObserver(
-
-    function(entries) {
-
-        entries.forEach(function(entry) {
-
-            if (entry.isIntersecting) {
-
-                entry.target.classList.add("active");
-
-                observer.unobserve(entry.target);
-
-            }
-
-        });
-
-    },
-
-    {
-        threshold: 0.12,
-        rootMargin: "0px 0px -30px 0px"
-    }
-
-);
-
-revealElements.forEach(function(element) {
-
-    observer.observe(element);
-
-});
-
-/* =========================
-   NAVIGATION CLOSE
-========================= */
-
-document.querySelectorAll(".nav-link").forEach(function(link) {
-
-    link.addEventListener("click", function() {
-
-        const navbar =
-            document.getElementById("navbarMenu");
-
-        const collapse =
-            bootstrap.Collapse.getInstance(navbar);
-
-        if (collapse) {
-            collapse.hide();
-        }
-
-    });
-
-});
-
-/* =========================
-   CONTACT FORM
-========================= */
-
-const contactForm =
-    document.getElementById("contactForm");
-
-const sendButton =
-    document.getElementById("sendButton");
-
-const formStatus =
-    document.getElementById("formStatus");
-
-contactForm.addEventListener("submit", async function(event) {
-
+contactForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
-    sendButton.disabled = true;
-    sendButton.textContent = "Sending...";
+    successMessage.style.display = "block";
 
-    formStatus.textContent = "";
-    formStatus.className = "form-status";
+    contactForm.reset();
+});
 
-    try {
+// SCROLL REVEAL
+const revealElements = document.querySelectorAll(".reveal");
 
-        const response = await fetch(contactForm.action, {
-
-            method: "POST",
-
-            body: new FormData(contactForm),
-
-            headers: {
-                "Accept": "application/json"
-            }
-
-        });
-
-        if (!response.ok) {
-            throw new Error("Message failed");
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            revealObserver.unobserve(entry.target);
         }
+    });
+}, {
+    threshold: 0.12
+});
 
-        contactForm.reset();
+revealElements.forEach(element => {
+    revealObserver.observe(element);
+});
 
-        formStatus.textContent =
-            "Message is sent successfully.";
+// CURSOR GLOW
+const cursorGlow = document.getElementById("cursorGlow");
 
-        formStatus.className = "form-status success";
+document.addEventListener("mousemove", function(event) {
+    cursorGlow.style.left = event.clientX + "px";
+    cursorGlow.style.top = event.clientY + "px";
+});
 
-    } catch (error) {
+// CLOSE MOBILE NAVBAR AFTER CLICKING A LINK
+document.querySelectorAll(".navbar-nav .nav-link").forEach(link => {
+    link.addEventListener("click", () => {
+        const navbar = document.querySelector(".navbar-collapse");
 
-        formStatus.textContent =
-            "Message could not be sent. Please try again.";
-
-        formStatus.className = "form-status error";
-
-    } finally {
-
-        sendButton.disabled = false;
-
-        sendButton.innerHTML =
-            'Send Message <i class="bi bi-arrow-up-right"></i>';
-
-    }
-
+        if (navbar.classList.contains("show")) {
+            bootstrap.Collapse.getOrCreateInstance(navbar).hide();
+        }
+    });
 });
 
 </script>
