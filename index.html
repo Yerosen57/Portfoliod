@@ -9,18 +9,24 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
+
 :root {
-    --bg: #070d1b;
-    --surface: #101a2e;
-    --surface2: #16233b;
-    --blue: #3984ff;
-    --light-blue: #79b0ff;
-    --white: #f5f7ff;
-    --gray: #9aa8c0;
-    --border: rgba(255,255,255,0.1);
+    --bg: #f7f7fc;
+    --white: #ffffff;
+    --surface: #ffffff;
+    --lavender: #eeeaff;
+    --lavender2: #e3ddff;
+    --purple: #8172d8;
+    --purple-dark: #6959c4;
+    --blue: #8eb9e9;
+    --blue-light: #e8f2ff;
+    --text: #303750;
+    --gray: #858ba0;
+    --border: #e9e8f2;
+    --shadow: 0 15px 45px rgba(91, 82, 150, 0.09);
 }
 
 * {
@@ -33,14 +39,18 @@
 body {
     font-family: 'DM Sans', sans-serif;
     background: var(--bg);
-    color: var(--white);
+    color: var(--text);
     overflow-x: hidden;
-    line-height: 1.6;
+    line-height: 1.7;
 }
 
 a {
     text-decoration: none;
     color: inherit;
+}
+
+button, input, textarea {
+    font-family: inherit;
 }
 
 .container {
@@ -54,40 +64,56 @@ a {
 }
 
 .section-label {
-    color: var(--blue);
+    display: inline-block;
+    color: var(--purple);
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 3px;
-    display: block;
     margin-bottom: 18px;
 }
 
 h2 {
-    font-size: clamp(32px, 5vw, 48px);
-    line-height: 1.2;
-    margin-bottom: 25px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 47px);
+    line-height: 1.25;
+    margin-bottom: 20px;
+    color: var(--text);
 }
 
 h2 span {
-    color: var(--blue);
+    color: var(--purple);
 }
 
 p {
     color: var(--gray);
 }
 
-/* BACKGROUND */
+/* BACKGROUND DECORATIONS */
 
 .background-glow {
     position: fixed;
-    width: 450px;
-    height: 450px;
-    background: rgba(45, 113, 255, 0.12);
+    width: 400px;
+    height: 400px;
+    background: rgba(173, 158, 255, 0.22);
     filter: blur(100px);
     border-radius: 50%;
     pointer-events: none;
     z-index: -1;
     transform: translate(-50%, -50%);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    top: 15%;
+    right: -180px;
+    background: rgba(164, 204, 255, 0.2);
+    filter: blur(80px);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -2;
 }
 
 /* NAVIGATION */
@@ -97,49 +123,52 @@ header {
     top: 0;
     width: 100%;
     z-index: 1000;
-    background: rgba(7,13,27,0.9);
-    backdrop-filter: blur(15px);
-    border-bottom: 1px solid var(--border);
+    background: rgba(247,247,252,0.88);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(220,218,239,0.7);
 }
 
 nav {
-    height: 75px;
+    height: 78px;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
 .logo {
-    font-size: 23px;
+    font-size: 25px;
     font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--text);
 }
 
 .logo span {
-    color: var(--blue);
+    color: var(--purple);
 }
 
 .nav-links {
     display: flex;
-    gap: 30px;
+    gap: 32px;
     list-style: none;
 }
 
 .nav-links a {
-    color: var(--gray);
-    font-size: 14px;
+    color: #777d91;
+    font-size: 13px;
+    font-weight: 600;
     transition: 0.3s;
 }
 
 .nav-links a:hover {
-    color: var(--blue);
+    color: var(--purple);
 }
 
 .menu-button {
     display: none;
     background: none;
-    color: white;
+    color: var(--text);
     border: none;
-    font-size: 28px;
+    font-size: 26px;
     cursor: pointer;
 }
 
@@ -149,104 +178,152 @@ nav {
     min-height: 100vh;
     display: flex;
     align-items: center;
-    padding-top: 100px;
+    padding-top: 110px;
+    padding-bottom: 65px;
 }
 
 .hero-content {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: 1.15fr 0.85fr;
     align-items: center;
-    gap: 60px;
+    gap: 70px;
+    width: 100%;
 }
 
 .hero-small {
-    color: var(--blue);
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
+    color: var(--purple);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
 }
 
 .hero h1 {
-    font-size: clamp(42px, 7vw, 75px);
-    line-height: 1.1;
-    margin-bottom: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 7vw, 78px);
+    line-height: 1.12;
+    margin-bottom: 18px;
+    color: var(--text);
+    letter-spacing: -2px;
 }
 
 .hero h1 span {
-    color: var(--blue);
+    color: var(--purple);
+    display: block;
 }
 
 .hero h3 {
-    font-size: 20px;
-    margin-bottom: 18px;
-    color: var(--light-blue);
+    color: #7187ad;
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 20px;
 }
 
 .hero-description {
-    max-width: 550px;
-    margin-bottom: 30px;
-    font-size: 16px;
+    max-width: 530px;
+    margin-bottom: 32px;
+    font-size: 15px;
 }
 
 .hero-buttons {
     display: flex;
-    gap: 15px;
+    gap: 14px;
     flex-wrap: wrap;
 }
 
 .button {
-    padding: 13px 25px;
-    border-radius: 5px;
+    padding: 13px 24px;
+    border-radius: 30px;
     font-weight: 700;
-    font-size: 14px;
+    font-size: 13px;
     transition: 0.3s;
     display: inline-block;
 }
 
 .primary-button {
-    background: var(--blue);
+    background: var(--purple);
     color: white;
+    box-shadow: 0 8px 20px rgba(129,114,216,0.23);
 }
 
 .primary-button:hover {
-    background: #2469df;
+    background: var(--purple-dark);
     transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(129,114,216,0.3);
 }
 
 .secondary-button {
-    border: 1px solid var(--border);
-    color: white;
+    border: 1px solid #dcd9ed;
+    color: var(--text);
+    background: white;
 }
 
 .secondary-button:hover {
-    border-color: var(--blue);
-    color: var(--light-blue);
+    border-color: var(--purple);
+    color: var(--purple);
+    transform: translateY(-3px);
 }
 
-/* PROFILE */
+/* HERO IMAGE */
 
 .profile-wrapper {
     display: flex;
     justify-content: center;
+    position: relative;
 }
 
 .profile-frame {
-    width: 310px;
-    height: 370px;
-    border: 2px solid var(--blue);
-    border-radius: 20px;
-    padding: 10px;
-    transform: rotate(3deg);
-    box-shadow: 0 0 50px rgba(57,132,255,0.15);
+    width: 330px;
+    height: 400px;
+    padding: 11px;
+    background: white;
+    border: 1px solid #e9e4ff;
+    border-radius: 160px 160px 30px 30px;
+    box-shadow: 0 20px 55px rgba(110,98,180,0.14);
+    transform: rotate(2deg);
+    position: relative;
+    z-index: 2;
 }
 
 .profile-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 13px;
-    transform: rotate(-3deg);
+    object-position: center;
+    border-radius: 150px 150px 22px 22px;
+    transform: rotate(-2deg);
+}
+
+.profile-decoration {
+    position: absolute;
+    width: 345px;
+    height: 400px;
+    border: 2px solid var(--lavender2);
+    border-radius: 160px 160px 30px 30px;
+    transform: rotate(-5deg);
+    top: 8px;
+    z-index: 1;
+}
+
+.floating-note {
+    position: absolute;
+    bottom: 35px;
+    left: -20px;
+    z-index: 3;
+    background: white;
+    padding: 14px 19px;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--purple);
+}
+
+.floating-note span {
+    color: var(--gray);
+    display: block;
+    font-size: 10px;
+    font-weight: 500;
 }
 
 /* ABOUT */
@@ -254,28 +331,41 @@ nav {
 .about-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 50px;
+    gap: 65px;
     align-items: center;
 }
 
 .about-card {
-    background: var(--surface);
-    padding: 35px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
+    background: linear-gradient(135deg, #eeebff, #edf5ff);
+    padding: 40px;
+    border: 1px solid #e8e5fa;
+    border-radius: 22px;
+    box-shadow: var(--shadow);
 }
 
 .about-card h3 {
-    margin-bottom: 15px;
-    font-size: 22px;
-    color: var(--light-blue);
+    margin-bottom: 18px;
+    font-size: 23px;
+    color: var(--purple-dark);
+    font-family: 'Playfair Display', serif;
 }
 
 .about-card p {
     margin-bottom: 15px;
+    color: #777d94;
+    font-size: 14px;
+}
+
+.about-text p {
+    margin-bottom: 16px;
+    font-size: 15px;
 }
 
 /* INTERESTS */
+
+.interests-section {
+    background: linear-gradient(180deg, #f0effb, #f7f7fc);
+}
 
 .skills-grid {
     display: grid;
@@ -285,26 +375,36 @@ nav {
 }
 
 .skill-card {
-    background: var(--surface);
-    padding: 30px 20px;
+    background: white;
+    padding: 30px 23px;
     border: 1px solid var(--border);
-    border-radius: 10px;
-    transition: 0.3s;
+    border-radius: 18px;
+    transition: 0.35s;
+    box-shadow: 0 8px 25px rgba(91,82,150,0.04);
 }
 
 .skill-card:hover {
-    transform: translateY(-7px);
-    border-color: var(--blue);
+    transform: translateY(-8px);
+    border-color: #c9c1f3;
+    box-shadow: var(--shadow);
 }
 
 .skill-icon {
-    font-size: 30px;
-    margin-bottom: 15px;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--lavender);
+    border-radius: 15px;
+    font-size: 25px;
+    margin-bottom: 20px;
 }
 
 .skill-card h3 {
     margin-bottom: 10px;
-    color: var(--light-blue);
+    color: var(--text);
+    font-size: 16px;
 }
 
 .skill-card p {
@@ -313,23 +413,19 @@ nav {
 
 /* JOURNEY */
 
-.project-card {
-    background: var(--surface);
+.journey-card {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    background: white;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 22px;
     overflow: hidden;
-    max-width: 750px;
-    margin-top: 35px;
-    transition: 0.3s;
-}
-
-.project-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--blue);
+    margin-top: 40px;
+    box-shadow: var(--shadow);
 }
 
 .project-image {
-    height: 350px;
+    min-height: 350px;
     overflow: hidden;
 }
 
@@ -337,55 +433,90 @@ nav {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: 0.5s;
+}
+
+.journey-card:hover .project-image img {
+    transform: scale(1.04);
 }
 
 .project-info {
-    padding: 30px;
+    padding: 42px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .project-info h3 {
-    font-size: 24px;
-    margin-bottom: 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 15px;
+    color: var(--text);
 }
 
 .project-info p {
-    margin-bottom: 20px;
+    font-size: 14px;
+    margin-bottom: 22px;
 }
 
 .project-tags {
     display: flex;
-    gap: 10px;
+    gap: 9px;
     flex-wrap: wrap;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
 }
 
 .project-tags span {
-    background: rgba(57,132,255,0.12);
-    color: var(--light-blue);
-    padding: 6px 12px;
-    border-radius: 4px;
-    font-size: 12px;
+    background: var(--lavender);
+    color: var(--purple-dark);
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
 }
 
 /* VALUES */
 
+.values-section {
+    background: #eeedfa;
+}
+
 .values-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-top: 35px;
+    gap: 22px;
+    margin-top: 38px;
 }
 
 .value-card {
-    padding: 25px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
+    padding: 30px;
+    background: white;
+    border-radius: 18px;
+    border: 1px solid #e9e6f5;
+    transition: 0.3s;
+}
+
+.value-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.value-number {
+    color: #c3b9f0;
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 12px;
 }
 
 .value-card h3 {
-    color: var(--light-blue);
+    color: var(--purple-dark);
     margin-bottom: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+}
+
+.value-card p {
+    font-size: 13px;
 }
 
 /* CONTACT */
@@ -397,16 +528,18 @@ nav {
 .contact > p {
     max-width: 550px;
     margin: 0 auto;
+    font-size: 14px;
 }
 
 .contact-form {
-    max-width: 600px;
+    max-width: 620px;
     margin: 40px auto 0;
     text-align: left;
-    background: var(--surface);
-    padding: 30px;
+    background: white;
+    padding: 35px;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
 }
 
 .form-group {
@@ -415,9 +548,9 @@ nav {
 
 .form-group label {
     display: block;
-    color: var(--white);
-    font-size: 14px;
-    font-weight: 600;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
     margin-bottom: 9px;
 }
 
@@ -425,11 +558,10 @@ nav {
 .form-group textarea {
     width: 100%;
     padding: 15px;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    color: var(--white);
-    font-family: inherit;
+    background: #f8f8fd;
+    border: 1px solid #e8e7f1;
+    border-radius: 10px;
+    color: var(--text);
     font-size: 14px;
     outline: none;
     transition: 0.3s;
@@ -437,8 +569,9 @@ nav {
 
 .form-group input:focus,
 .form-group textarea:focus {
-    border-color: var(--blue);
-    box-shadow: 0 0 0 3px rgba(57,132,255,0.12);
+    border-color: var(--purple);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(129,114,216,0.1);
 }
 
 .form-group textarea {
@@ -447,24 +580,24 @@ nav {
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-    color: #718096;
+    color: #afb2c0;
 }
 
 .contact-button {
-    background: var(--blue);
+    background: var(--purple);
     color: white;
-    padding: 14px 25px;
+    padding: 14px 27px;
     border: none;
-    border-radius: 5px;
-    font-family: inherit;
-    font-size: 14px;
+    border-radius: 30px;
+    font-size: 13px;
     font-weight: 700;
     cursor: pointer;
     transition: 0.3s;
 }
 
 .contact-button:hover {
-    background: #2469df;
+    background: var(--purple-dark);
+    transform: translateY(-2px);
 }
 
 .contact-button:disabled {
@@ -473,34 +606,59 @@ nav {
 }
 
 .form-status {
-    margin-top: 20px;
-    font-size: 14px;
+    margin-top: 18px;
+    font-size: 13px;
     font-weight: 600;
 }
 
 .form-status.success {
-    color: #5bd69b;
+    color: #329c75;
 }
 
 .form-status.error {
-    color: #ff7777;
+    color: #db6262;
 }
 
 /* FOOTER */
 
 footer {
-    border-top: 1px solid var(--border);
-    padding: 25px 0;
+    background: #ecebfa;
+    border-top: 1px solid #e2e0f1;
+    padding: 28px 0;
     text-align: center;
 }
 
 footer p {
-    font-size: 13px;
+    font-size: 12px;
+}
+
+/* ANIMATIONS */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+.floating-note {
+    animation: float 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
 }
 
 /* RESPONSIVE */
 
-@media (max-width: 850px) {
+@media (max-width: 900px) {
+
     .hero-content,
     .about-grid {
         grid-template-columns: 1fr;
@@ -524,15 +682,24 @@ footer p {
     }
 
     .profile-wrapper {
-        margin-top: 30px;
+        margin-top: 35px;
     }
 
-    .values-grid {
+    .journey-card {
         grid-template-columns: 1fr;
+    }
+
+    .project-image {
+        min-height: 300px;
+    }
+
+    .about-grid {
+        gap: 35px;
     }
 }
 
 @media (max-width: 650px) {
+
     .menu-button {
         display: block;
     }
@@ -540,41 +707,59 @@ footer p {
     .nav-links {
         display: none;
         position: absolute;
-        top: 75px;
+        top: 78px;
         left: 0;
         width: 100%;
-        background: var(--surface);
+        background: white;
         flex-direction: column;
-        padding: 25px;
+        padding: 25px 7%;
         gap: 20px;
         border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
     }
 
     .nav-links.active {
         display: flex;
     }
 
-    .skills-grid {
+    .skills-grid,
+    .values-grid {
         grid-template-columns: 1fr;
     }
 
     .profile-frame {
-        width: 250px;
-        height: 300px;
+        width: 255px;
+        height: 315px;
     }
 
-    .project-image {
-        height: 230px;
+    .profile-decoration {
+        width: 270px;
+        height: 315px;
+    }
+
+    .floating-note {
+        left: -10px;
+        bottom: 20px;
+    }
+
+    .project-info {
+        padding: 27px;
     }
 
     .contact-form {
-        padding: 20px;
+        padding: 23px;
     }
 
     .section {
         padding: 75px 0;
     }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
 }
+
 </style>
 </head>
 
@@ -582,7 +767,10 @@ footer p {
 
 <div class="background-glow" id="backgroundGlow"></div>
 
+<!-- NAVIGATION -->
+
 <header>
+
     <nav class="container">
 
         <a href="#home" class="logo">
@@ -595,17 +783,20 @@ footer p {
         </button>
 
         <ul class="nav-links" id="navLinks">
+
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#interests">Interests</a></li>
             <li><a href="#journey">My Journey</a></li>
             <li><a href="#contact">Contact</a></li>
+
         </ul>
 
     </nav>
+
 </header>
 
-<!-- HERO -->
+<!-- HERO SECTION -->
 
 <section class="hero container" id="home">
 
@@ -616,7 +807,8 @@ footer p {
             <p class="hero-small">HELLO, I'M</p>
 
             <h1>
-                Deborah <span>Amedin</span>
+                Deborah
+                <span>Amedin.</span>
             </h1>
 
             <h3>Future Psychiatrist</h3>
@@ -636,7 +828,7 @@ footer p {
                 </a>
 
                 <a href="#contact" class="button secondary-button">
-                    Contact Me
+                    Let's Connect
                 </a>
 
             </div>
@@ -645,11 +837,18 @@ footer p {
 
         <div class="profile-wrapper">
 
+            <div class="profile-decoration"></div>
+
             <div class="profile-frame">
 
                 <img src="images/profile.jpg"
                      alt="Deborah Amedin profile picture">
 
+            </div>
+
+            <div class="floating-note">
+                ✦ Future in Psychiatry
+                <span>Driven by curiosity and purpose</span>
             </div>
 
         </div>
@@ -658,7 +857,7 @@ footer p {
 
 </section>
 
-<!-- ABOUT -->
+<!-- ABOUT SECTION -->
 
 <section class="section container" id="about">
 
@@ -666,7 +865,7 @@ footer p {
 
     <div class="about-grid">
 
-        <div>
+        <div class="about-text">
 
             <h2>
                 A little about <span>me.</span>
@@ -678,16 +877,12 @@ footer p {
                 interest in psychiatry and mental health.
             </p>
 
-            <br>
-
             <p>
                 I believe understanding people goes beyond
                 what we see on the surface. Every individual
                 has a unique story, experience and perspective
                 worth understanding.
             </p>
-
-            <br>
 
             <p>
                 I hope to pursue a career where science,
@@ -698,7 +893,7 @@ footer p {
 
         <div class="about-card">
 
-            <h3>My Aspiration</h3>
+            <h3>My Aspiration ✦</h3>
 
             <p>
                 My goal is to become a psychiatrist, a medical
@@ -722,72 +917,76 @@ footer p {
 
 </section>
 
-<!-- INTERESTS -->
+<!-- INTERESTS SECTION -->
 
-<section class="section container" id="interests">
+<section class="section interests-section" id="interests">
 
-    <span class="section-label">02 — MY INTERESTS</span>
+    <div class="container">
 
-    <h2>
-        What inspires <span>me.</span>
-    </h2>
+        <span class="section-label">02 — MY INTERESTS</span>
 
-    <p>
-        Areas I am curious about and hope to explore
-        throughout my academic and professional journey.
-    </p>
+        <h2>
+            What inspires <span>me.</span>
+        </h2>
 
-    <div class="skills-grid">
+        <p>
+            Areas I am curious about and hope to explore
+            throughout my academic and professional journey.
+        </p>
 
-        <div class="skill-card">
+        <div class="skills-grid">
 
-            <div class="skill-icon">🧠</div>
+            <div class="skill-card">
 
-            <h3>Human Mind</h3>
+                <div class="skill-icon">🧠</div>
 
-            <p>
-                Exploring how the brain works and how
-                thoughts, emotions and behaviour connect.
-            </p>
+                <h3>Human Mind</h3>
 
-        </div>
+                <p>
+                    Exploring how the brain works and how
+                    thoughts, emotions and behaviour connect.
+                </p>
 
-        <div class="skill-card">
+            </div>
 
-            <div class="skill-icon">💙</div>
+            <div class="skill-card">
 
-            <h3>Mental Health</h3>
+                <div class="skill-icon">💜</div>
 
-            <p>
-                Learning about mental well-being and
-                the importance of mental health awareness.
-            </p>
+                <h3>Mental Health</h3>
 
-        </div>
+                <p>
+                    Learning about mental well-being and
+                    the importance of mental health awareness.
+                </p>
 
-        <div class="skill-card">
+            </div>
 
-            <div class="skill-icon">🔬</div>
+            <div class="skill-card">
 
-            <h3>Medical Science</h3>
+                <div class="skill-icon">🔬</div>
 
-            <p>
-                Discovering scientific knowledge about
-                the brain, nervous system and medicine.
-            </p>
+                <h3>Medical Science</h3>
 
-        </div>
+                <p>
+                    Discovering scientific knowledge about
+                    the brain, nervous system and medicine.
+                </p>
 
-        <div class="skill-card">
+            </div>
 
-            <div class="skill-icon">🤝</div>
+            <div class="skill-card">
 
-            <h3>Human Connection</h3>
+                <div class="skill-icon">🤝</div>
 
-            <p>
-                Appreciating empathy, communication
-                and understanding different perspectives.
-            </p>
+                <h3>Human Connection</h3>
+
+                <p>
+                    Appreciating empathy, communication
+                    and understanding different perspectives.
+                </p>
+
+            </div>
 
         </div>
 
@@ -795,7 +994,7 @@ footer p {
 
 </section>
 
-<!-- JOURNEY -->
+<!-- JOURNEY SECTION -->
 
 <section class="section container" id="journey">
 
@@ -810,7 +1009,7 @@ footer p {
         and a willingness to learn.
     </p>
 
-    <div class="project-card">
+    <div class="journey-card">
 
         <div class="project-image">
 
@@ -851,50 +1050,60 @@ footer p {
 
 </section>
 
-<!-- VALUES -->
+<!-- VALUES SECTION -->
 
-<section class="section container">
+<section class="section values-section">
 
-    <span class="section-label">04 — MY VALUES</span>
+    <div class="container">
 
-    <h2>
-        Principles that <span>guide me.</span>
-    </h2>
+        <span class="section-label">04 — MY VALUES</span>
 
-    <div class="values-grid">
+        <h2>
+            Principles that <span>guide me.</span>
+        </h2>
 
-        <div class="value-card">
+        <div class="values-grid">
 
-            <h3>Empathy</h3>
+            <div class="value-card">
 
-            <p>
-                Recognizing the importance of listening,
-                compassion and understanding others
-                without judgment.
-            </p>
+                <div class="value-number">01</div>
 
-        </div>
+                <h3>Empathy</h3>
 
-        <div class="value-card">
+                <p>
+                    Recognizing the importance of listening,
+                    compassion and understanding others
+                    without judgment.
+                </p>
 
-            <h3>Curiosity</h3>
+            </div>
 
-            <p>
-                Staying eager to learn, ask questions
-                and explore the complexity of the
-                human mind.
-            </p>
+            <div class="value-card">
 
-        </div>
+                <div class="value-number">02</div>
 
-        <div class="value-card">
+                <h3>Curiosity</h3>
 
-            <h3>Dedication</h3>
+                <p>
+                    Staying eager to learn, ask questions
+                    and explore the complexity of the
+                    human mind.
+                </p>
 
-            <p>
-                Working towards my goals with patience,
-                consistency and a commitment to growth.
-            </p>
+            </div>
+
+            <div class="value-card">
+
+                <div class="value-number">03</div>
+
+                <h3>Dedication</h3>
+
+                <p>
+                    Working towards my goals with patience,
+                    consistency and a commitment to growth.
+                </p>
+
+            </div>
 
         </div>
 
@@ -902,7 +1111,7 @@ footer p {
 
 </section>
 
-<!-- CONTACT -->
+<!-- CONTACT SECTION -->
 
 <section class="section container contact" id="contact">
 
@@ -966,16 +1175,20 @@ footer p {
 
         </div>
 
-        <button type="submit"
-                class="contact-button"
-                id="sendButton">
+        <button
+            type="submit"
+            class="contact-button"
+            id="sendButton"
+        >
             Send Message ↗
         </button>
 
-        <p id="formStatus"
-           class="form-status"
-           aria-live="polite"
-           role="status"></p>
+        <p
+            id="formStatus"
+            class="form-status"
+            aria-live="polite"
+            role="status"
+        ></p>
 
     </form>
 
@@ -989,7 +1202,7 @@ footer p {
 
         <p>
             © 2026 Deborah Amedin.
-            Designed with purpose and passion.
+            Designed with purpose and passion. ✦
         </p>
 
     </div>
